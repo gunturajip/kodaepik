@@ -1,0 +1,214 @@
+---
+import ProductLayout from "../layouts/ProductLayout.astro";
+import { withBase } from "../lib/paths";
+
+const capabilities = [
+  {
+    title: "Jelajahi instrumen Nusantara",
+    text: "Bandingkan Bonang Barung, Saluang Minang, Sape Kalimantan, dan Sasando Rote beserta profil akustiknya.",
+  },
+  {
+    title: "Ubah tuning dan DSP",
+    text: "Uji Slendro, Pelog, atau 12-TET, lalu atur attack, decay, ombak detune, brightness, dan reverb Pendopo.",
+  },
+  {
+    title: "Susun pola kotekan",
+    text: "Edit 16 langkah Polos dan Sangsih, ubah tempo, lalu simpan patch sebagai eksperimen bunyi.",
+  },
+];
+
+const stats = [
+  { label: "Instrumen", value: "Bonang Barung" },
+  { label: "Tuning", value: "Javanese Pelog Bem" },
+  { label: "Tempo", value: "112 BPM" },
+  { label: "Patch", value: "Tersimpan" },
+];
+
+const settingTags = [
+  "Attack 8 ms",
+  "Decay 3,00 s",
+  "Ombak 3,2 Hz",
+  "Brightness 80%",
+  "Pendopo reverb 40%",
+  "Polos & Sangsih",
+  "FFT + harmonic overtones",
+];
+
+const title = "Nusatala · Computational sound lab | Kodaepik Group";
+const description =
+  "Nusatala adalah computational sound lab untuk membedah instrumen Nusantara, mengubah tuning mikrotonal, dan menyusun patch DSP serta kotekan sequencer.";
+---
+
+<ProductLayout title={title} description={description} product="nusatala">
+  <div class="nusatala-page">
+    <section class="product-hero" aria-labelledby="nusatala-title">
+      <div class="product-hero-copy">
+        <h1 id="nusatala-title" class="product-title">
+          Bentuk bunyi ruang <span>sebelum terdengar.</span>
+        </h1>
+        <p class="product-lead">
+          Nusatala adalah <strong>computational sound lab</strong> untuk membedah dan
+          merangkai ulang bunyi Nusantara. Jelajahi profil akustik Bonang Barung,
+          Saluang Minang, Sape Kalimantan, dan Sasando Rote, ubah tuning mikrotonal,
+          lalu bentuk karakter bunyi lewat DSP serta kotekan sequencer.
+        </p>
+        <div class="hero-actions">
+          <a class="button button--primary" href="#demo">
+            Lihat pratinjau
+            <svg
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M8 3v10M4 9l4 4 4-4" />
+            </svg>
+          </a>
+          <a class="text-link" href={withBase("lokanata/")}>
+            Kenali Lokanata
+            <svg
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M2.5 8h11M9.5 4l4 4-4 4" />
+            </svg>
+          </a>
+        </div>
+        <p class="hero-note">
+          <span class="hero-note-dot" aria-hidden="true"></span>
+          Tangkapan layar di bawah diambil dari aplikasi Nusatala yang berjalan.
+        </p>
+      </div>
+
+      <aside class="capability-panel" aria-labelledby="nusatala-capabilities-title">
+        <p class="capability-kicker">Yang bisa dilakukan</p>
+        <h2 id="nusatala-capabilities-title" class="capability-title">
+          Satu lab untuk membedah bunyi Nusantara.
+        </h2>
+        <ol class="capability-list">
+          {
+            capabilities.map((capability, index) => (
+              <li class="capability-item">
+                <span class="capability-num">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <div>
+                  <h3>{capability.title}</h3>
+                  <p>{capability.text}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </aside>
+    </section>
+
+    <section class="demo-section" id="demo" aria-labelledby="nusatala-demo-title">
+      <div class="demo-heading">
+        <div>
+          <h2 id="nusatala-demo-title">
+            Eksperimen Ombak 3.2 Hz di ruang kerja Nusatala.
+          </h2>
+          <p>
+            Tangkapan layar ini diambil dari aplikasi Nusatala yang berjalan. Sesi
+            Bonang Barung bertuning Javanese Pelog Bem diubah parameter DSP-nya, pola
+            kotekan 16 langkahnya disunting, tempo dinaikkan ke 112 BPM, lalu
+            disimpan sebagai patch baru bernama Eksperimen Ombak 3.2 Hz.
+          </p>
+        </div>
+      </div>
+
+      <div class="preview-section">
+        <div class="preview-topline">
+          <ul class="preview-stats" aria-label="Ringkasan sesi eksperimen">
+            {
+              stats.map((item) => (
+                <li>
+                  <span>{item.label}</span>
+                  <strong>{item.value}</strong>
+                </li>
+              ))
+            }
+          </ul>
+          <div class="preview-tags-block">
+            <p class="preview-label">Pengaturan</p>
+            <ul class="preview-tags">
+              {settingTags.map((tag) => <li>{tag}</li>)}
+            </ul>
+          </div>
+        </div>
+
+        <div class="preview-gallery">
+          <figure class="preview-card">
+            <a
+              class="preview-media"
+              href={withBase("previews/nusatala-experiment.png")}
+              target="_blank"
+              rel="noopener"
+              aria-label="Buka tangkapan layar penuh eksperimen Ombak 3.2 Hz di Nusatala"
+            >
+              <img
+                src={withBase("previews/nusatala-experiment.png")}
+                width="1440"
+                height="1557"
+                loading="lazy"
+                decoding="async"
+                alt="Aplikasi Nusatala menampilkan sesi Eksperimen Ombak 3.2 Hz dengan Bonang Barung, tuning Javanese Pelog Bem, FFT spectrum aktif, keyboard mikrotonal, kotekan sequencer yang berjalan pada 112 BPM, DSP Control Rack, dan tiga patch tersimpan."
+              />
+            </a>
+            <figcaption>
+              <span class="preview-index">01</span>
+              <div class="preview-caption">
+                <strong>Eksperimen Ombak 3.2 Hz</strong>
+                <p>
+                  FFT dan harmonic overtones aktif saat kotekan berjalan. Panel DSP
+                  menampilkan attack 8 ms, decay 3,00 s, ombak detune 3,2 Hz, brightness
+                  80%, dan Pendopo reverb 40%; patch baru tampil sebagai eksperimen
+                  aktif di pustaka.
+                </p>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+
+        <p class="preview-note">
+          Data katalog berasal dari seed contoh Nusatala; cents Slendro dan Pelog
+          adalah ilustrasi. Klik gambar untuk membuka tangkapan penuh.
+        </p>
+      </div>
+    </section>
+
+    <section class="product-crosslink" aria-labelledby="nusatala-next-title">
+      <div>
+        <p class="crosslink-kicker">Produk lain dari Kodaepik Group</p>
+        <h2 id="nusatala-next-title">Lokanata, 3D spatial planner.</h2>
+        <p>
+          Kanvas tiga dimensi untuk memetakan lahan, bangunan, jaringan utilitas, dan
+          zona langsung di atas peta nyata.
+        </p>
+      </div>
+      <a class="button button--ghost" href={withBase("lokanata/")}>
+        Buka halaman Lokanata
+        <svg
+          viewBox="0 0 16 16"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M2.5 8h11M9.5 4l4 4-4 4" />
+        </svg>
+      </a>
+    </section>
+  </div>
+</ProductLayout>

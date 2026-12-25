@@ -1,0 +1,24 @@
+:root {
+  --slate: #0e1a24;
+  --slate-deep: #0a141c;
+  --slate-raised: #12212c;
+  --emerald: #1b5e4a;
+  --emerald-bright: #23735b;
+  --bronze: #a45a2a;
+  --bronze-deep: #7d451f;
+  --timber: #d6a87c;
+  --paper: #f4efe6;
+
+  --font-display: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", sans-serif;
+  --font-body: "Inter Variable", "Inter", sans-serif;
+  --font-accent: "Space Grotesk Variable", "Space Grotesk", sans-serif;
+
+  --line: rgba(214, 168, 124, 0.18);
+  --line-strong: rgba(214, 168, 124, 0.36);
+  --text-muted: rgba(244, 239, 230, 0.64);
+  --text-soft: rgba(244, 239, 230, 0.46);
+
+  --radius-control: 10px;
+  --radius-panel: 18px;
+  --radius-app: 20px;
+}

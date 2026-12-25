@@ -1,0 +1,136 @@
+---
+import "@fontsource-variable/inter";
+import "@fontsource-variable/plus-jakarta-sans";
+import "@fontsource-variable/space-grotesk";
+import "../styles/product.css";
+import { withBase } from "../lib/paths";
+
+interface Props {
+  title: string;
+  description: string;
+  product: "lokanata" | "nusatala" | "about";
+}
+
+const { title, description, product } = Astro.props;
+const productName =
+  product === "about" ? "Kodaepik Group" : product === "lokanata" ? "Lokanata" : "Nusatala";
+const crumbLabel = product === "about" ? "Tentang" : productName;
+const footerTitle =
+  product === "about" ? "Kodaepik Group" : `Kodaepik Group · ${productName}`;
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0E1A24" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/png" href={withBase("kodaepik_group.png")} />
+    <title>{title}</title>
+  </head>
+  <body class={`product-body product-body--${product}`}>
+    <div class="product-shell">
+      <header class="product-header">
+        <a class="product-home" href={withBase("/")} aria-label="Kodaepik Group, kembali ke beranda">
+          <img
+            class="product-home-mark"
+            src={withBase("kodaepik_group.png")}
+            alt=""
+            width="38"
+            height="38"
+          />
+          <span class="product-home-name">Kodaepik <span>Group</span></span>
+        </a>
+
+        <div class="product-crumb">
+          <span class="product-crumb-sep" aria-hidden="true"></span>
+          <span class="product-crumb-current">
+            {
+              product === "lokanata" ? (
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.35"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 2.75 20.5 7.5v9L12 21.25 3.5 16.5v-9L12 2.75Z" />
+                  <path d="M3.75 7.62 12 12.25l8.25-4.63" />
+                  <path d="M12 12.25v8.75" />
+                </svg>
+              ) : product === "nusatala" ? (
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.35"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="5" cy="12" r="1.2" fill="currentColor" stroke="none" />
+                  <path d="M8.2 8.6a3.4 3.4 0 0 1 0 6.8" />
+                  <path d="M11.4 6.2a5.8 5.8 0 0 1 0 11.6" />
+                  <path d="M14.6 3.8a8.2 8.2 0 0 1 0 16.4" />
+                </svg>
+              ) : (
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.35"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="8.75" />
+                  <path d="m15.5 8.5-2.2 4.8-4.8 2.2 2.2-4.8 4.8-2.2Z" />
+                </svg>
+              )
+            }
+            {crumbLabel}
+          </span>
+        </div>
+
+        <nav class="product-nav" aria-label="Navigasi Kodaepik Group">
+          <a href={withBase("about/")} aria-current={product === "about" ? "page" : undefined}>
+            Tentang
+          </a>
+          <a href={withBase("spirit/")}>Spirit</a>
+          <a
+            href={withBase("lokanata/")}
+            aria-current={product === "lokanata" ? "page" : undefined}
+          >
+            Lokanata
+          </a>
+          <a
+            href={withBase("nusatala/")}
+            aria-current={product === "nusatala" ? "page" : undefined}
+          >
+            Nusatala
+          </a>
+        </nav>
+      </header>
+
+      <main class="product-main">
+        <slot />
+      </main>
+
+      <footer class="product-footer">
+        <p>&copy; {year} {footerTitle}</p>
+        <p class="product-footer-meta">
+          <a href={withBase("/")}>Kodaepik Group</a>
+          <span class="footer-sep" aria-hidden="true">/</span>
+          <span class="product-footer-handle">@kodaepik_group</span>
+        </p>
+      </footer>
+    </div>
+  </body>
+</html>

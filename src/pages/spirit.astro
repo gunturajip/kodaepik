@@ -1,0 +1,3215 @@
+---
+import "@fontsource-variable/inter";
+import "@fontsource-variable/plus-jakarta-sans";
+import "@fontsource-variable/space-grotesk";
+import "../styles/product.css";
+import { withBase } from "../lib/paths";
+
+const chapters = [
+  {
+    id: "asal",
+    num: "01",
+    title: "Titik berdiri",
+    desc: "Falsafah Nusantara, DNA dua pilot produk, dan Metode Kasus Terbuka.",
+  },
+  {
+    id: "arah",
+    num: "02",
+    title: "Arah institusi",
+    desc: "Positioning, visi, misi, nilai, kepribadian, dan manifesto.",
+  },
+  {
+    id: "arsitektur",
+    num: "03",
+    title: "Arsitektur & portofolio",
+    desc: "Holding, dua fungsi institusional, sepuluh entitas, dan endorsement.",
+  },
+  {
+    id: "bahasa",
+    num: "04",
+    title: "Bahasa visual",
+    desc: "Fondasi yang dikunci, lima arah ekspresi, dan tata grafis.",
+  },
+  {
+    id: "wajah",
+    num: "05",
+    title: "Wajah publik",
+    desc: "Aplikasi korporat, digital, fisik, dan panduan venture.",
+  },
+  {
+    id: "komersial",
+    num: "06",
+    title: "Mesin komersial",
+    desc: "Falsafah operasi, siklus nilai, IP, talenta, dan dampak.",
+  },
+  {
+    id: "tata",
+    num: "07",
+    title: "Tata kelola & perjalanan",
+    desc: "Pedoman, aset, roadmap, dewan, dan evolusi jangka panjang.",
+  },
+];
+
+const dimensions = [
+  {
+    num: "01",
+    title: "Keragaman",
+    text: "Perbedaan budaya, disiplin, dan pasar tidak dilebur. Setiap bagian menjaga identitasnya sambil berkontribusi pada satu arah bersama.",
+  },
+  {
+    num: "02",
+    title: "Keselarasan",
+    text: "Gotong royong, selaras, rukun, keseimbangan, dan tata menjadi prinsip koordinasi, bukan slogan. Harmoni berarti hal-hal yang berbeda bekerja dengan arah yang sama.",
+  },
+  {
+    num: "03",
+    title: "Pengetahuan",
+    text: "Metalurgi, navigasi, pengairan, arsitektur, akustik, pengobatan, matematika, dan kriya diperlakukan sebagai warisan intelektual yang layak diteliti, bukan sekadar dinostalgia-kan.",
+  },
+  {
+    num: "04",
+    title: "Ekosistem",
+    text: "Tanah, air, manusia, pengetahuan, teknologi, dan ekonomi saling memengaruhi. Satu venture dapat menjadi infrastruktur bagi venture lain.",
+  },
+  {
+    num: "05",
+    title: "Masa depan",
+    text: "Akar Nusantara adalah modal untuk ilmu berikutnya. Kami tidak terjebak pada masa lalu, tetapi juga tidak melepas asal-usul kami.",
+  },
+];
+
+const pilotDna = [
+  {
+    num: "Pilot 01 · Akustik",
+    name: "Nusatala",
+    role: "Computational Sound Lab",
+    text: "Nusatala mengeksplorasi bunyi Nusantara melalui akustik komputasional: gamelan, sasando, sape, slendro-pelog, kotekan, dan ombak detuning diuji dengan DSP serta sintesis modern.",
+    principle:
+      "Yang diwarisi Kodaepik bukan instrumennya, melainkan keyakinan bahwa pengetahuan akustik tradisional dapat dipahami, dimodelkan, dan diubah menjadi kemungkinan kreatif baru.",
+  },
+  {
+    num: "Pilot 02 · Spasial",
+    name: "Lokanata",
+    role: "Spatial Planning & Land Intelligence",
+    text: "Lokanata mempertemukan geografi, tata ruang, GIS, visualisasi 3D, serta jaringan air dan energi untuk membaca lingkungan fisik secara lebih terstruktur.",
+    principle:
+      "Yang diwarisi Kodaepik bukan peta atau denahnya, melainkan keyakinan bahwa lingkungan fisik dapat dipahami, disusun, dan dikembangkan melalui kecerdasan spasial.",
+  },
+];
+
+const dnaPrinciples = [
+  "Menghormati pengetahuan Indonesia dan warisannya, tanpa menganggapnya otomatis benar secara ilmiah.",
+  "Mengubah realitas tradisional atau fisik menjadi kecerdasan yang terstruktur.",
+  "Menjaga presisi ilmiah, rekayasa, dan bukti sebelum klaim.",
+  "Menyatukan komponen yang berbeda dalam harmoni yang fungsional.",
+  "Menciptakan solusi praktis, modern, dan bernilai komersial.",
+];
+
+const openCaseSteps = [
+  {
+    num: "01",
+    title: "Buka",
+    text: "Kumpulkan persoalan dari sektor, mitra, komunitas, dan riset yang belum punya jawaban baku.",
+  },
+  {
+    num: "02",
+    title: "Bingkai",
+    text: "Terjemahkan kasus menjadi pertanyaan riset yang bisa diuji, bukan sekadar ide produk.",
+  },
+  {
+    num: "03",
+    title: "Uji",
+    text: "Bangun prototipe atau eksperimen dengan lensa ruang, bunyi, kriya, data, dan bisnis.",
+  },
+  {
+    num: "04",
+    title: "Buktikan",
+    text: "Ukur kegunaan, kelayakan komersial, etika, dan dampak sebelum diklaim berhasil.",
+  },
+  {
+    num: "05",
+    title: "Kelembagakan",
+    text: "Ubah temuan menjadi IP, produk, layanan, venture, atau pengetahuan publik yang tercatat.",
+  },
+];
+
+const missions = [
+  "Menumbuhkan riset dari pertanyaan terbuka dan kebutuhan nyata masyarakat serta pasar.",
+  "Mengubah pengetahuan menjadi IP, teknologi, produk, dan layanan yang teruji.",
+  "Membangun perusahaan yang sehat secara ekonomi, beretika, dan berdaya saing.",
+  "Mengembangkan talenta dan kemitraan lintas disiplin, budaya, dan negara.",
+  "Mengelola holding dengan tata kelola, merek, dan tanggung jawab jangka panjang.",
+];
+
+const values = [
+  {
+    term: "Nalar",
+    tag: "Rigor",
+    text: "Kami menghargai pertanyaan yang jujur, bukti yang diuji, dan keberanian untuk mengubah kesimpulan.",
+  },
+  {
+    term: "Tata",
+    tag: "Order",
+    text: "Struktur, peran, dan akuntabilitas membuat ambisi tetap dapat dijalankan.",
+  },
+  {
+    term: "Selaras",
+    tag: "Alignment",
+    text: "Riset, desain, teknologi, dan bisnis bekerja dalam satu arah, bukan di ruang terpisah.",
+  },
+  {
+    term: "Rukun",
+    tag: "Coexistence",
+    text: "Perbedaan disiplin, budaya, dan kepentingan dipertemukan dengan hormat dan semangat gotong royong.",
+  },
+  {
+    term: "Guna",
+    tag: "Utility",
+    text: "Pengetahuan diukur dari kegunaannya bagi pengguna, mitra, pasar, dan publik.",
+  },
+  {
+    term: "Lestari",
+    tag: "Endurance",
+    text: "Keputusan hari ini harus meninggalkan kemampuan dan kepercayaan untuk generasi berikutnya.",
+  },
+];
+
+const personalities = [
+  ["Intelektual", "Berpikir jernih, ingin tahu, analitis, dan berani mengoreksi diri."],
+  ["Institusional", "Matang, dapat dipercaya, stabil, dan berpikir jangka panjang."],
+  ["Kultural", "Berakar pada Nusantara, menghormati keragaman, dan tidak berhenti di permukaan."],
+  ["Teknologis", "Presisi, eksperimental, dan terus memperbarui kemampuan."],
+  ["Komersial", "Strategis, kompetitif, efisien, dan menghargai nilai ekonomi."],
+  ["Human", "Inklusif, kolaboratif, empatik, dan bertanggung jawab."],
+  ["Ambisius", "Visioner, berani, disiplin, dan tidak cepat puas."],
+];
+
+const notThis = [
+  "Agensi pengembangan software generik",
+  "Institusi pemerintah atau yayasan budaya tradisional",
+  "Konglomerat tanpa jiwa intelektual",
+  "Startup AI futuristik tanpa akar",
+  "Merek gaya hidup mewah",
+  "Merek batik atau pariwisata",
+  "Kumpulan perusahaan tanpa sistem bersama",
+];
+
+const differentiators = [
+  {
+    title: "Warisan sebagai metode",
+    text: "Nusantara tidak dipakai sebagai dekorasi. Ia menjadi lensa riset, sumber pertanyaan, dan disiplin desain.",
+  },
+  {
+    title: "Metode Kasus Terbuka",
+    text: "Inovasi berjalan lewat kasus nyata yang diuji, dibuktikan, lalu diubah menjadi aset atau venture.",
+  },
+  {
+    title: "Riset dan perusahaan dalam satu siklus",
+    text: "Temuan laboratorium tidak berhenti di publikasi; ia diarahkan menjadi kemampuan, produk, dan nilai ekonomi.",
+  },
+  {
+    title: "Tata kelola jangka panjang",
+    text: "Keputusan dinilai dari daya tahan institusi, bukan hanya pertumbuhan satu periode.",
+  },
+];
+
+const ventures = [
+  {
+    name: "Nusatala",
+    kind: "Pilot platform",
+    domain: "Computational sound & audio technology",
+    mandate: "Riset akustik Nusantara, DSP, sintesis, dan alat kreatif.",
+    model: "Endorsed venture",
+  },
+  {
+    name: "Lokanata",
+    kind: "Pilot platform",
+    domain: "Spatial intelligence, GIS & land planning",
+    mandate: "Data spasial, perencanaan 3D, dan kecerdasan lahan.",
+    model: "Endorsed venture",
+  },
+  {
+    name: "PT Kodaepik Artha Widya",
+    kind: "Operating company",
+    domain: "Finance & quantitative research",
+    mandate: "Disiplin modal, model kuantitatif, dan riset keuangan.",
+    model: "Operating company, endorsed",
+  },
+  {
+    name: "Cipta Nalar",
+    kind: "Institutional arm",
+    domain: "Research, knowledge & intellectual development",
+    mandate: "Agenda riset, fellowship, publikasi, dan arsip pengetahuan.",
+    model: "Institutional arm",
+  },
+  {
+    name: "Husada Utama",
+    kind: "Portfolio direction",
+    domain: "Healthcare & wellbeing",
+    mandate: "Kesehatan preventif, sistem layanan, dan riset kesejahteraan.",
+    model: "Endorsed venture, future",
+  },
+  {
+    name: "Bhumi Pangan",
+    kind: "Portfolio direction",
+    domain: "Agriculture, food & natural resources",
+    mandate: "Sistem pangan, agri-data, dan pengelolaan lahan.",
+    model: "Endorsed venture, future",
+  },
+  {
+    name: "Widya Nusantara",
+    kind: "Portfolio direction",
+    domain: "Education & knowledge",
+    mandate: "Desain pembelajaran, penerjemahan riset, dan infrastruktur pengetahuan.",
+    model: "Endorsed venture, future",
+  },
+  {
+    name: "Jagaddhita",
+    kind: "Portfolio direction",
+    domain: "Human & social development",
+    mandate: "Kapabilitas komunitas, infrastruktur sosial, dan eksperimen kebijakan.",
+    model: "Endorsed venture, future",
+  },
+  {
+    name: "Adiraga",
+    kind: "Portfolio direction",
+    domain: "Physical performance & development",
+    mandate: "Performa manusia, ilmu olahraga, dan sistem pelatihan.",
+    model: "Endorsed venture, future",
+  },
+  {
+    name: "Nawasena",
+    kind: "Institutional arm",
+    domain: "Future-oriented innovation & ventures",
+    mandate: "Venture studio, inkubasi, dan eksplorasi sektor baru.",
+    model: "Institutional arm",
+  },
+];
+
+const endorsementTiers = [
+  {
+    tier: "Institutional arm",
+    who: "Cipta Nalar, Nawasena",
+    rule: "Menggunakan nama dan identitas yang melekat pada Kodaepik Group. Emblem dan nama induk hadir dalam publikasi, laporan, dan kemitraan.",
+  },
+  {
+    tier: "Endorsed venture",
+    who: "Nusatala, Lokanata, dan venture operasi",
+    rule: "Merek sendiri tetap kuat. Baris persetujuan “a Kodaepik Group venture” atau “a Kodaepik Group company” hadir di materi korporat, legal, dan investor.",
+  },
+  {
+    tier: "Independent operating brand",
+    who: "Venture yang tumbuh besar dan mandiri",
+    rule: "Otonomi merek penuh setelah lolos tinjauan. Induk tetap hadir dalam dokumen hukum, laporan tahunan, dan tata kelola.",
+  },
+  {
+    tier: "Parent mark only",
+    who: "Konteks institusional",
+    rule: "Emblem resmi hanya dipakai utuh di permukaan gelap sesuai aset. Tidak ada redraw, distorsi, atau pewarnaan ulang.",
+  },
+];
+
+const ventureGates = [
+  {
+    num: "01",
+    title: "Sumber kasus",
+    text: "Kasus datang dari riset, mitra, komunitas, atau pasar, lalu dicatat sebagai hipotesis.",
+  },
+  {
+    num: "02",
+    title: "Inkubasi riset",
+    text: "Model, prototipe, dan bukti awal dibangun di bawah fungsi Research & Innovation.",
+  },
+  {
+    num: "03",
+    title: "Validasi pasar & etika",
+    text: "Kegunaan, kelayakan ekonomi, persetujuan budaya, dan risiko diuji sebelum entitas dibentuk.",
+  },
+  {
+    num: "04",
+    title: "Desain entitas & merek",
+    text: "Nama, badan hukum, model endorsement, kepemilikan IP, dan standar visual ditetapkan.",
+  },
+  {
+    num: "05",
+    title: "Peluncuran terendorse",
+    text: "Venture masuk pasar dengan dukungan fungsi korporat, venture development, dan komunikasi induk.",
+  },
+  {
+    num: "06",
+    title: "Tinjauan portofolio",
+    text: "Skalakan, alihkan, atau arsipkan. Temuan yang berhenti kembali ke pengetahuan bersama.",
+  },
+];
+
+const expansionSectors = [
+  "Perjalanan & hospitality",
+  "Infrastruktur & lingkungan",
+  "Manufaktur & instrumen ilmiah",
+  "Energi & logistik",
+  "Sektor lain dengan masalah terbuka dan nilai bisnis yang jelas",
+];
+
+const concepts = [
+  {
+    name: "Kawung Grid",
+    meaning: "Kisi kawung sebagai struktur penghubung: setiap simpul memberi ruang bagi simpul lain.",
+    strength: "Turunan langsung dari geometri emblem; modular; kuat untuk data, web, dan dokumen.",
+    risk: "Terasa dekoratif bila dipakai tanpa fungsi.",
+    scale: "Tinggi. Layak menjadi tata bahasa dasar seluruh grup.",
+  },
+  {
+    name: "Relief Cartography",
+    meaning: "Peta, kontur, dan lapisan isometrik sebagai cara membaca tanah dan sistem.",
+    strength: "Sangat relevan untuk Lokanata, pertanian, infrastruktur, dan properti.",
+    risk: "Bisa menyempitkan persepsi grup ke sektor spasial saja.",
+    scale: "Menengah. Modul untuk venture berbasis ruang.",
+  },
+  {
+    name: "Resonance Field",
+    meaning: "Lingkaran konsentris dan medan gelombang sebagai metafora resonansi pengetahuan.",
+    strength: "Kuat untuk Nusatala, acara, publikasi akustik, dan pengalaman.",
+    risk: "Terlihat seperti visualisasi audio generik bila kehilangan konteks.",
+    scale: "Menengah. Modul untuk venture bunyi dan pengalaman.",
+  },
+  {
+    name: "Timber Frame",
+    meaning: "Bingkai kayu dan garis perunggu sebagai arsitektur permanen institusi.",
+    strength: "Memberi wibawa pada dokumen, laporan, presentasi, dan papan nama.",
+    risk: "Terlalu formal atau berat bila dipakai di semua layar.",
+    scale: "Tinggi untuk aplikasi fisik dan dokumen.",
+  },
+  {
+    name: "Living Archive",
+    meaning: "Sistem editorial dengan nomor, tata letak arsip, dan catatan pinggir sebagai ingatan institusi.",
+    strength: "Cocok untuk publikasi, portal pengetahuan, dan laporan tahunan.",
+    risk: "Menuntut disiplin editorial yang kuat.",
+    scale: "Tinggi untuk konten dan pengetahuan.",
+  },
+];
+
+const applications = [
+  {
+    title: "Korporat",
+    items: [
+      "Lockup korporat, kop surat, kartu nama, dan dokumen resmi",
+      "Template presentasi dewan, profil perusahaan, laporan tahunan",
+      "Proposal kemitraan, materi investasi, dan memorandum internal",
+    ],
+  },
+  {
+    title: "Digital",
+    items: [
+      "Situs korporat, portal riset, direktori venture, dan publikasi",
+      "Signature surel, identitas media sosial, dan antarmuka investor",
+      "Design system internal, komponen data, dan panduan aksesibilitas",
+    ],
+  },
+  {
+    title: "Fisik",
+    items: [
+      "Papan nama kantor, laboratorium, resepsionis, dan ruang rapat",
+      "Booth pameran, acara korporat, grafis lingkungan, dan fasad",
+      "Material cetak dengan bingkai kayu dan aksen perunggu",
+    ],
+  },
+  {
+    title: "Komersial",
+    items: [
+      "Endorsement venture dan peluncuran produk pilot",
+      "Materi kemitraan strategis dan presentasi venture",
+      "Employer branding, rekrutmen talenta riset, dan program fellowship",
+    ],
+  },
+];
+
+const sitemap = [
+  { page: "Beranda", path: "/", status: "Aktif", href: "/" },
+  { page: "Tentang", path: "/about/", status: "Aktif", href: "/about/" },
+  { page: "Spirit of Kodaepik", path: "/spirit/", status: "Aktif · dokumen ini", href: "/spirit/" },
+  { page: "Falsafah & Nilai", path: "/spirit/#asal", status: "Tercakup di Spirit", href: "/spirit/#asal" },
+  { page: "Pendekatan Kami", path: "/spirit/#komersial", status: "Tercakup di Spirit", href: "/spirit/#komersial" },
+  { page: "Lokanata", path: "/lokanata/", status: "Aktif · pilot", href: "/lokanata/" },
+  { page: "Nusatala", path: "/nusatala/", status: "Aktif · pilot", href: "/nusatala/" },
+  { page: "Riset & Inovasi", path: "/research/", status: "Direncanakan", href: null },
+  { page: "Ventura & Portofolio", path: "/ventures/", status: "Direncanakan", href: null },
+  { page: "Insights & Publications", path: "/insights/", status: "Direncanakan", href: null },
+  { page: "Kemitraan", path: "/partnerships/", status: "Direncanakan", href: null },
+  { page: "Karier", path: "/careers/", status: "Direncanakan", href: null },
+  { page: "Kontak", path: "/contact/", status: "Direncanakan", href: null },
+];
+
+const operatingRules = [
+  ["Riset", "Harus menghasilkan pengetahuan, kemampuan, atau IP yang dapat ditelusuri."],
+  ["Inovasi", "Harus menyelesaikan masalah yang bermakna, bukan hanya terlihat baru."],
+  ["Teknologi", "Harus menciptakan utilitas yang terukur bagi pengguna."],
+  ["Usaha", "Harus mencapai nilai ekonomi yang berkelanjutan dan beretika."],
+  ["Pertumbuhan", "Harus konsisten dengan pembangunan yang bertanggung jawab."],
+  ["Harmoni", "Tidak boleh menjadi alasan untuk ragu, lemah tata kelola, atau kabur dari akuntabilitas."],
+];
+
+const valueCycle = [
+  {
+    num: "01",
+    title: "Kasus",
+    text: "Masalah nyata dirumuskan bersama mitra, pengguna, atau komunitas.",
+  },
+  {
+    num: "02",
+    title: "Bukti",
+    text: "Riset, prototipe, dan uji lapangan menghasilkan data yang dapat diperiksa.",
+  },
+  {
+    num: "03",
+    title: "Aset",
+    text: "Pengetahuan dikunci menjadi IP, metode, perangkat, atau arsip publik.",
+  },
+  {
+    num: "04",
+    title: "Venture",
+    text: "Aset ditumbuhkan menjadi produk, layanan, lisensi, atau perusahaan.",
+  },
+  {
+    num: "05",
+    title: "Reinvestasi",
+    text: "Nilai ekonomi kembali menjadi modal riset, talenta, dan kasus berikutnya.",
+  },
+];
+
+const horizons = [
+  ["Horizon 1 · Perkuat platform", "Pilot products, venture operasi, dan layanan yang sudah menghasilkan arus kas."],
+  ["Horizon 2 · Tumbuhkan venture", "Ekspansi sektor, kemitraan strategis, dan model bisnis yang terbukti."],
+  ["Horizon 3 · Opsi jangka panjang", "Riset dasar, instrumen ilmiah, IP baru, dan sektor yang belum ada di portofolio."],
+];
+
+const roadmap = [
+  {
+    phase: "Fase 0 · Fondasi",
+    text: "Emblem, palet, tipografi, situs, Tentang, Spirit, dan design system hidup diselaraskan.",
+  },
+  {
+    phase: "Fase 1 · Institusi",
+    text: "Portal Riset & Inovasi, Ventura, Insights, Kemitraan; pedoman merek; template dokumen dan presentasi; mekanisme open case.",
+  },
+  {
+    phase: "Fase 2 · Ventura",
+    text: "Kit endorsement venture, registry IP, dewan riset dan merek, integrasi pilot dan venture baru.",
+  },
+  {
+    phase: "Fase 3 · Global",
+    text: "Publikasi bilingual, kemitraan internasional, laporan institusional tahunan, dan evaluasi evolusi merek.",
+  },
+];
+
+const governance = [
+  ["Dewan Kodaepik", "Arah institusi, alokasi modal, kinerja portofolio, dan pengangkatan pemimpin."],
+  ["Dewan Merek", "Custody emblem, penamaan, endorsement, pedoman, dan audit merek tahunan."],
+  ["Dewan Riset & Etika", "Mutu riset, persetujuan budaya, manfaat komunitas, dan integritas IP."],
+  ["Dewan Ventura", "Stage gate, seleksi, pendanaan, graduasi, dan sunset venture."],
+  ["Kepemimpinan venture", "Otonomi operasi dalam piagam, standar pelaporan, dan endorsement yang disepakati."],
+];
+
+const constants = [
+  "Emblem batik relief melingkar resmi, tidak digambar ulang atau diwarnai ulang.",
+  "Palet empat warna: Deep Emerald, Carved Bronze, Warm Timber, Midnight Slate.",
+  "Tiga keluarga huruf: Plus Jakarta Sans, Inter, Space Grotesk.",
+  "Nilai inti: Nalar, Tata, Selaras, Rukun, Guna, Lestari.",
+  "Tagline institusional: “Advancing Human Civilization Through Research & Technology.”",
+  "Komitmen pada bukti, etika, dan tata kelola jangka panjang.",
+];
+
+const variables = [
+  "Modul grafis per sektor: kawung, relief, resonansi, arsip.",
+  "Accent warna dan sistem visual venture di dalam keluarga palet.",
+  "Format publikasi, antarmuka digital, dan pengalaman pengguna.",
+  "Arsitektur eksperimen dan cara peluncuran setiap venture.",
+];
+
+const title = "Spirit of Kodaepik | Kodaepik Group";
+const description =
+  "Dokumen institusional Kodaepik Group: falsafah, positioning, arsitektur holding, portofolio, bahasa visual, mesin komersial, dan tata kelola untuk perjalanan jangka panjang.";
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0E1A24" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="article" />
+    <link rel="icon" type="image/png" href={withBase("kodaepik_group.png")} />
+    <title>{title}</title>
+  </head>
+  <body class="spirit-body">
+    <div class="spirit-shell" id="top">
+      <header class="spirit-top">
+        <a class="spirit-brand" href={withBase("/")} aria-label="Kodaepik Group, kembali ke beranda">
+          <img src={withBase("kodaepik_group.png")} alt="" width="38" height="38" />
+          <span>Kodaepik <em>Group</em></span>
+        </a>
+        <nav class="spirit-topnav" aria-label="Navigasi umum">
+          <a href={withBase("about/")}>Tentang</a>
+          <a href={withBase("/")}>Beranda</a>
+        </nav>
+      </header>
+
+      <main>
+        <article>
+          <header class="spirit-cover">
+            <div class="spirit-cover-copy">
+              <p class="spirit-docmark">Dokumen institusional · hidup</p>
+              <h1>Spirit of <span>Kodaepik.</span></h1>
+              <p class="spirit-tagline">
+                Advancing Human Civilization Through Research &amp; Technology.
+              </p>
+              <p class="spirit-tagline-alt">Researching Tomorrow, Building Humanity.</p>
+              <p class="spirit-cover-lead">
+                Konstitusi kerja Kodaepik Group: falsafah yang mengikat, arsitektur
+                yang menaungi, bahasa visual yang menjaga, mesin komersial yang
+                menghidupkan, dan tata kelola yang membuatnya bertahan.
+              </p>
+              <dl class="spirit-meta">
+                <div>
+                  <dt>Kategori</dt>
+                  <dd>Research, Technology, Innovation &amp; Diversified Business Holding</dd>
+                </div>
+                <div>
+                  <dt>Asal</dt>
+                  <dd>Indonesia</dd>
+                </div>
+                <div>
+                  <dt>Cakrawala</dt>
+                  <dd>Institusi lintas generasi</dd>
+                </div>
+              </dl>
+              <div class="spirit-cover-actions">
+                <a class="button button--primary" href="#toc">
+                  Mulai membaca
+                  <svg
+                    viewBox="0 0 16 16"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M8 3v10M4 9l4 4 4-4" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <figure class="spirit-emblem">
+              <div class="spirit-emblem-stage">
+                <span class="spirit-emblem-ring spirit-emblem-ring--outer" aria-hidden="true"></span>
+                <span class="spirit-emblem-ring spirit-emblem-ring--inner" aria-hidden="true"></span>
+                <div class="spirit-emblem-disc">
+                  <img
+                    src={withBase("kodaepik_group.png")}
+                    alt="Emblem batik relief melingkar resmi Kodaepik Group"
+                    width="1024"
+                    height="1024"
+                  />
+                </div>
+              </div>
+              <figcaption>Emblem resmi Kodaepik Group, dipertahankan utuh.</figcaption>
+            </figure>
+          </header>
+
+          <div class="spirit-layout" id="toc">
+            <aside class="spirit-rail">
+              <p class="spirit-rail-label">Daftar isi</p>
+              <nav aria-label="Bab dokumen">
+                <ol class="spirit-toc">
+                  {
+                    chapters.map((chapter) => (
+                      <li>
+                        <a href={`#${chapter.id}`}>
+                          <span class="spirit-toc-num">{chapter.num}</span>
+                          <span class="spirit-toc-text">
+                            <strong>{chapter.title}</strong>
+                            <span>{chapter.desc}</span>
+                          </span>
+                        </a>
+                      </li>
+                    ))
+                  }
+                </ol>
+              </nav>
+              <a class="spirit-rail-back" href="#top">Kembali ke atas</a>
+            </aside>
+
+            <div class="spirit-chapters">
+              <!-- 01 -->
+              <section class="spirit-chapter" id="asal" aria-labelledby="asal-title">
+                <header class="spirit-chapter-head">
+                  <p class="spirit-chapter-kicker">
+                    <span class="spirit-chapter-num">Bab 01</span>
+                    Falsafah
+                  </p>
+                  <h2 id="asal-title">Nusantara bukan hiasan. Ia sistem pengetahuan.</h2>
+                  <p class="spirit-chapter-lead">
+                    Kodaepik berdiri di antara dua kenyataan: warisan pengetahuan
+                    Nusantara yang luas, dan tuntutan riset serta industri modern yang
+                    tidak menunggu siapa pun.
+                  </p>
+                </header>
+                <div class="spirit-prose">
+                  <p>
+                    Kami membaca Nusantara sebagai ekosistem yang saling terhubung:
+                    ribuan budaya, bahasa, ekosistem, dan sistem pengetahuan hidup
+                    berdampingan, saling meminjam, dan saling menguatkan. Keragaman
+                    itu bukan beban untuk diseragamkan. Ia adalah cara kerja sebuah
+                    sistem yang besar.
+                  </p>
+                  <p>
+                    Dari cara berpikir itu, Kodaepik mengambil lima dimensi yang
+                    menjadi tata bahasa institusi.
+                  </p>
+                </div>
+
+                <div class="spirit-dimensions">
+                  {
+                    dimensions.map((dimension) => (
+                      <div class="spirit-dimension">
+                        <h4>
+                          <span>{dimension.num}</span>
+                          {dimension.title}
+                        </h4>
+                        <p>{dimension.text}</p>
+                      </div>
+                    ))
+                  }
+                </div>
+
+                <h3 class="spirit-sub">DNA dari dua pilot produk.</h3>
+                <div class="spirit-prose">
+                  <p>
+                    Kodaepik tidak menyalin identitas Nusatala dan Lokanata. Ia
+                    mengambil prinsip yang lebih dalam: keduanya mengubah realitas
+                    tradisional atau fisik menjadi kecerdasan yang terstruktur, dengan
+                    presisi, harmoni, dan kegunaan.
+                  </p>
+                </div>
+                <div class="spirit-pair">
+                  {
+                    pilotDna.map((pilot) => (
+                      <article class="spirit-pair-item">
+                        <p class="spirit-mini">{pilot.num}</p>
+                        <h4>{pilot.name}</h4>
+                        <p class="spirit-pair-role">{pilot.role}</p>
+                        <p>{pilot.text}</p>
+                        <p class="spirit-pair-note">{pilot.principle}</p>
+                      </article>
+                    ))
+                  }
+                </div>
+
+                <h3 class="spirit-sub">Lima prinsip yang menjadi DNA Kodaepik.</h3>
+                <ol class="spirit-principles">
+                  {
+                    dnaPrinciples.map((principle, index) => (
+                      <li>
+                        <span>{String(index + 1).padStart(2, "0")}</span>
+                        <p>{principle}</p>
+                      </li>
+                    ))
+                  }
+                </ol>
+
+                <blockquote class="spirit-quote">
+                  “Kami tidak mulai dari teknologi. Kami mulai dari pertanyaan yang
+                  belum selesai.”
+                </blockquote>
+
+                <h3 class="spirit-sub">Metode Kasus Terbuka.</h3>
+                <div class="spirit-prose">
+                  <p>
+                    Kodaepik tidak menunggu ide produk datang dari rapat tertutup. Kami
+                    membuka kasus dari berbagai sektor, membingkainya sebagai
+                    pertanyaan riset, mengujinya, membuktikan yang layak, lalu
+                    melembagakannya menjadi aset, layanan, atau venture.
+                  </p>
+                </div>
+                <ol class="spirit-steps">
+                  {
+                    openCaseSteps.map((step) => (
+                      <li>
+                        <span>{step.num}</span>
+                        <h4>{step.title}</h4>
+                        <p>{step.text}</p>
+                      </li>
+                    ))
+                  }
+                </ol>
+              </section>
+
+              <!-- 02 -->
+              <section class="spirit-chapter" id="arah" aria-labelledby="arah-title">
+                <header class="spirit-chapter-head">
+                  <p class="spirit-chapter-kicker">
+                    <span class="spirit-chapter-num">Bab 02</span>
+                    Strategi
+                  </p>
+                  <h2 id="arah-title">Institusi riset yang berbisnis. Perusahaan yang berpikir.</h2>
+                  <p class="spirit-chapter-lead">
+                    Kodaepik menempati ruang yang jarang diduduki: antara lembaga riset
+                    yang serius, grup inovasi teknologi, dan holding usaha yang
+                    berkepanjangan.
+                  </p>
+                </header>
+
+                <div class="spirit-statement">
+                  <p class="spirit-statement-label">Positioning institusional</p>
+                  <p class="spirit-statement-text">
+                    Kodaepik Group adalah holding riset dan teknologi asal Indonesia
+                    yang mengubah pengetahuan, pertanyaan terbuka, dan potensi manusia
+                    menjadi kemampuan serta usaha yang memajukan peradaban.
+                  </p>
+                </div>
+
+                <div class="spirit-two-col">
+                  <div class="spirit-purpose-col">
+                    <p class="spirit-mini">Visi</p>
+                    <p class="spirit-vision-text">
+                      Menjadi institusi asal Indonesia yang diperhitungkan dunia karena
+                      mengubah pengetahuan, riset, dan potensi manusia menjadi
+                      kemampuan serta perusahaan yang memajukan peradaban.
+                    </p>
+                  </div>
+                  <div class="spirit-purpose-col">
+                    <p class="spirit-mini">Misi</p>
+                    <ol class="spirit-mission-list">
+                      {
+                        missions.map((mission, index) => (
+                          <li>
+                            <span>{String(index + 1).padStart(2, "0")}</span>
+                            <p>{mission}</p>
+                          </li>
+                        ))
+                      }
+                    </ol>
+                  </div>
+                </div>
+
+                <div class="spirit-two-col spirit-essence">
+                  <div class="spirit-purpose-col">
+                    <p class="spirit-mini">Esensi merek</p>
+                    <h3>Nalar yang Menghubungkan.</h3>
+                    <p>
+                      Pengetahuan, manusia, sektor, dan generasi dihubungkan menjadi
+                      kemampuan yang lebih besar daripada jumlah bagian-bagiannya.
+                    </p>
+                  </div>
+                  <div class="spirit-purpose-col">
+                    <p class="spirit-mini">Janji merek</p>
+                    <h3>Dari pertanyaan terbuka menjadi kemampuan yang teruji dan bernilai.</h3>
+                    <p>
+                      Kami tidak menjanjikan keajaiban. Kami menjanjikan proses yang
+                      disiplin dan hasil yang dapat dibuktikan.
+                    </p>
+                  </div>
+                </div>
+
+                <h3 class="spirit-sub">Nilai inti.</h3>
+                <div class="spirit-values">
+                  {
+                    values.map((value) => (
+                      <div class="spirit-value">
+                        <div class="spirit-value-head">
+                          <strong>{value.term}</strong>
+                          <span>{value.tag}</span>
+                        </div>
+                        <p>{value.text}</p>
+                      </div>
+                    ))
+                  }
+                </div>
+
+                <h3 class="spirit-sub">Kepribadian merek.</h3>
+                <div class="spirit-table-wrap">
+                  <table class="spirit-table spirit-table--personality">
+                    <caption class="sr-only">Dimensi kepribadian merek Kodaepik Group</caption>
+                    <thead>
+                      <tr>
+                        <th>Dimensi</th>
+                        <th>Wujud dalam kerja</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {
+                        personalities.map(([dimension, trait]) => (
+                          <tr>
+                            <td>{dimension}</td>
+                            <td>{trait}</td>
+                          </tr>
+                        ))
+                      }
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="spirit-bounds">
+                  <div>
+                    <p class="spirit-mini">Yang kami jaga</p>
+                    <p>
+                      Institusi yang berpikir, berbisnis, dan berakar. Kami memilih
+                      diam yang berisi daripada ramai yang kosong.
+                    </p>
+                  </div>
+                  <div>
+                    <p class="spirit-mini">Yang bukan Kodaepik</p>
+                    <ul class="spirit-not-list">
+                      {notThis.map((item) => <li>{item}</li>)}
+                    </ul>
+                  </div>
+                </div>
+
+                <h3 class="spirit-sub">Diferensiasi strategis.</h3>
+                <ol class="spirit-principles">
+                  {
+                    differentiators.map((item, index) => (
+                      <li>
+                        <span>{String(index + 1).padStart(2, "0")}</span>
+                        <div>
+                          <h4>{item.title}</h4>
+                          <p>{item.text}</p>
+                        </div>
+                      </li>
+                    ))
+                  }
+                </ol>
+
+                <div class="spirit-prose" style="margin-top: 30px">
+                  <p>
+                    Kodaepik berakar di Indonesia dan berbicara dengan standar dunia.
+                    Keindonesiaan kami bukan pembatas pasar, melainkan sumber
+                    pertanyaan, metode, dan sudut pandang yang tidak dimiliki institusi
+                    lain. Ambisi kami bukan menjadi tiruan laboratorium barat atau
+                    konglomerat tanpa wajah, melainkan menjadi institusi yang
+                    menjelaskan dengan jelas mengapa pengetahuan Nusantara relevan bagi
+                    ilmu, industri, dan peradaban berikutnya.
+                  </p>
+                </div>
+
+                <div class="spirit-manifesto" aria-label="Manifesto Kodaepik Group">
+                  <p>Kami tidak mulai dari teknologi. Kami mulai dari pertanyaan.</p>
+                  <p>
+                    Kami tidak mengukur kemajuan dari kebisingan. Kami mengukurnya dari
+                    kemampuan yang tertinggal.
+                  </p>
+                  <p>
+                    Kami membawa Nusantara bukan sebagai motif, tetapi sebagai cara
+                    melihat: bahwa ruang, bunyi, kriya, manusia, dan alam saling
+                    terhubung.
+                  </p>
+                  <p>
+                    Di setiap sektor yang belum selesai, kami membuka kasus, menguji
+                    kemungkinan, dan membangun yang layak bertahan.
+                  </p>
+                  <p class="spirit-manifesto-last">
+                    Kami membangun institusi, bukan hanya perusahaan.
+                  </p>
+                  <p class="spirit-manifesto-sign">
+                    Kodaepik Group. Memajukan peradaban manusia melalui riset dan teknologi.
+                  </p>
+                </div>
+              </section>
+
+              <!-- 03 -->
+              <section class="spirit-chapter" id="arsitektur" aria-labelledby="arsitektur-title">
+                <header class="spirit-chapter-head">
+                  <p class="spirit-chapter-kicker">
+                    <span class="spirit-chapter-num">Bab 03</span>
+                    Arsitektur
+                  </p>
+                  <h2 id="arsitektur-title">Satu induk. Dua fungsi. Sepuluh arah usaha.</h2>
+                  <p class="spirit-chapter-lead">
+                    Holding menjaga arah dan tata kelola. Dua fungsi institusional
+                    menjembatani pengetahuan dan pasar. Venture tumbuh dengan identitas
+                    masing-masing.
+                  </p>
+                </header>
+
+                <div class="spirit-arch">
+                  <div class="arch-parent">
+                    <strong>KODAEPIK GROUP</strong>
+                    <span>Arah institusi, strategi, modal, tata kelola, platform bersama, kemitraan</span>
+                  </div>
+                  <div class="arch-stem" aria-hidden="true"></div>
+                  <div class="arch-branch" aria-hidden="true"></div>
+                  <div class="arch-functions">
+                    <div class="arch-function">
+                      <p class="arch-tag">Fungsi 01</p>
+                      <h3>Research &amp; Innovation</h3>
+                      <p>
+                        Eksplorasi ilmiah, pengembangan teknologi, eksperimen, kemitraan
+                        riset, dan kepemilikan IP.
+                      </p>
+                      <p class="arch-arm">Wajah institusional: <strong>Cipta Nalar</strong></p>
+                    </div>
+                    <div class="arch-function">
+                      <p class="arch-tag">Fungsi 02</p>
+                      <h3>Corporate &amp; Venture Development</h3>
+                      <p>
+                        Strategi bisnis, modal, operasi, penciptaan venture, komersialisasi,
+                        dan tata kelola portofolio.
+                      </p>
+                      <p class="arch-arm">Wajah venture: <strong>Nawasena</strong></p>
+                    </div>
+                  </div>
+                  <p class="arch-caption">
+                    Sepuluh entitas portofolio di bawah payung yang sama. Struktur
+                    konseptual, bukan bagan legal.
+                  </p>
+                </div>
+
+                <h3 class="spirit-sub">Portofolio referensi.</h3>
+                <div class="spirit-table-wrap">
+                  <table class="spirit-table spirit-table--ventures">
+                    <caption class="sr-only">Portofolio referensi Kodaepik Group</caption>
+                    <thead>
+                      <tr>
+                        <th>Entitas</th>
+                        <th>Domain</th>
+                        <th>Mandat</th>
+                        <th>Model kehadiran</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {
+                        ventures.map((venture) => (
+                          <tr>
+                            <td>
+                              <strong>{venture.name}</strong>
+                              <span class="spirit-cell-sub">{venture.kind}</span>
+                            </td>
+                            <td>{venture.domain}</td>
+                            <td>{venture.mandate}</td>
+                            <td>{venture.model}</td>
+                          </tr>
+                        ))
+                      }
+                    </tbody>
+                  </table>
+                </div>
+                <p class="spirit-note">
+                  Daftar ini adalah kerangka perencanaan portofolio, bukan pernyataan
+                  bahwa seluruh entitas sudah beroperasi, berbadan hukum, atau memiliki
+                  lisensi. Status setiap entitas ditetapkan pada fase pembentukannya.
+                </p>
+
+                <h3 class="spirit-sub">Model endorsement.</h3>
+                <div class="spirit-table-wrap">
+                  <table class="spirit-table">
+                    <caption class="sr-only">Tingkatan endorsement merek Kodaepik Group</caption>
+                    <thead>
+                      <tr>
+                        <th>Tingkat</th>
+                        <th>Berlaku untuk</th>
+                        <th>Aturan kehadiran induk</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {
+                        endorsementTiers.map((tier) => (
+                          <tr>
+                            <td>{tier.tier}</td>
+                            <td>{tier.who}</td>
+                            <td>{tier.rule}</td>
+                          </tr>
+                        ))
+                      }
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="spirit-two-col spirit-shared">
+                  <div class="spirit-purpose-col">
+                    <p class="spirit-mini">Yang dibagi</p>
+                    <ul class="spirit-not-list">
+                      <li>Nilai inti dan standar etika</li>
+                      <li>Palet, tipografi, aksesibilitas dasar</li>
+                      <li>Tata kelola, pelaporan, dan reputasi</li>
+                      <li>Jejaring riset, mitra, dan modal</li>
+                      <li>Emblem pada konteks institusional resmi</li>
+                    </ul>
+                  </div>
+                  <div class="spirit-purpose-col">
+                    <p class="spirit-mini">Yang otonom</p>
+                    <ul class="spirit-not-list">
+                      <li>Nama, simbol, dan sistem visual venture</li>
+                      <li>Accent sektor dan karakter pengalaman</li>
+                      <li>Model bisnis, harga, dan go-to-market</li>
+                      <li>Suara merek di hadapan pengguna akhir</li>
+                      <li>Inisiatif riset terapan dan eksperimen lokal</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <h3 class="spirit-sub">Integrasi venture baru.</h3>
+                <div class="spirit-prose">
+                  <p>
+                    Setiap venture baru masuk melalui pintu yang sama. Holding menjaga
+                    standar, venture menjaga kelincahan. Emblem mengesahkan, bukan
+                    ditempelkan di semua tempat.
+                  </p>
+                </div>
+                <ol class="spirit-steps spirit-steps--six">
+                  {
+                    ventureGates.map((gate) => (
+                      <li>
+                        <span>{gate.num}</span>
+                        <h4>{gate.title}</h4>
+                        <p>{gate.text}</p>
+                      </li>
+                    ))
+                  }
+                </ol>
+
+                <div class="spirit-expansion">
+                  <p class="spirit-mini">Sektor yang tetap terbuka</p>
+                  <ul class="spirit-tags">
+                    {expansionSectors.map((sector) => <li>{sector}</li>)}
+                  </ul>
+                  <p class="spirit-note">
+                    Portofolio bukan daftar tertutup. Venture baru dapat lahir dari
+                    Metode Kasus Terbuka selama ada masalah nyata, nilai bisnis, dan
+                    kontribusi khas Kodaepik.
+                  </p>
+                </div>
+              </section>
+
+              <!-- 04 -->
+              <section class="spirit-chapter" id="bahasa" aria-labelledby="bahasa-title">
+                <header class="spirit-chapter-head">
+                  <p class="spirit-chapter-kicker">
+                    <span class="spirit-chapter-num">Bab 04</span>
+                    Ekspresi
+                  </p>
+                  <h2 id="bahasa-title">Emblem tetap. Sistem yang diperluas.</h2>
+                  <p class="spirit-chapter-lead">
+                    Aset visual yang sudah disetujui adalah sumber kebenaran. Kami tidak
+                    mengganti lambang, warna, atau huruf. Kami memberi tata bahasa agar
+                    identitas bekerja di ruang rapat, laboratorium, publikasi, dan
+                    panggung global.
+                  </p>
+                </header>
+
+                <h3 class="spirit-sub">Fondasi yang dikunci.</h3>
+                <div class="spirit-prose">
+                  <p>
+                    Emblem batik relief melingkar, palet, dan tipografi dipertahankan
+                    sesuai panduan yang berlaku. Tidak ada redraw, distorsi, pewarnaan
+                    ulang, atau penggantian lambang tanpa otorisasi eksplisit.
+                  </p>
+                </div>
+
+                <div class="spirit-palette" aria-label="Palet warna resmi Kodaepik Group">
+                  <div class="spirit-swatch">
+                    <div class="spirit-swatch-color" style="background: #1B5E4A; color: #F4EFE6">
+                      #1B5E4A
+                    </div>
+                    <div class="spirit-swatch-info">
+                      <strong>Deep Emerald</strong>
+                      <code>--emerald</code>
+                      <span>Identitas utama, panel spasial</span>
+                    </div>
+                  </div>
+                  <div class="spirit-swatch">
+                    <div class="spirit-swatch-color" style="background: #A45A2A; color: #F4EFE6">
+                      #A45A2A
+                    </div>
+                    <div class="spirit-swatch-info">
+                      <strong>Carved Bronze</strong>
+                      <code>--bronze</code>
+                      <span>Ornamen sekunder, penekanan</span>
+                    </div>
+                  </div>
+                  <div class="spirit-swatch">
+                    <div class="spirit-swatch-color" style="background: #D6A87C; color: #0E1A24">
+                      #D6A87C
+                    </div>
+                    <div class="spirit-swatch-info">
+                      <strong>Warm Timber</strong>
+                      <code>--timber</code>
+                      <span>Sorotan hangat, aksi utama</span>
+                    </div>
+                  </div>
+                  <div class="spirit-swatch">
+                    <div class="spirit-swatch-color" style="background: #0E1A24; color: #F4EFE6; border-bottom: 1px solid rgba(214, 168, 124, 0.18)">
+                      #0E1A24
+                    </div>
+                    <div class="spirit-swatch-info">
+                      <strong>Midnight Slate</strong>
+                      <code>--slate</code>
+                      <span>Latar gelap utama</span>
+                    </div>
+                  </div>
+                </div>
+                <p class="spirit-note">
+                  Token digital turunan yang sudah disetujui: <code>--slate-deep</code>,{' '}
+                  <code>--slate-raised</code>, <code>--emerald-bright</code>,{' '}
+                  <code>--bronze-deep</code>, <code>--paper</code>, <code>--line</code>,{' '}
+                  <code>--text-muted</code>. Tidak ada warna inti baru.
+                </p>
+
+                <h3 class="spirit-sub">Hierarki tipografi.</h3>
+                <div class="spirit-table-wrap">
+                  <table class="spirit-table">
+                    <caption class="sr-only">Peran tipografi Kodaepik Group</caption>
+                    <thead>
+                      <tr>
+                        <th>Peran</th>
+                        <th>Keluarga huruf</th>
+                        <th>Penerapan</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>Nama &amp; judul institusional</td>
+                        <td>Plus Jakarta Sans</td>
+                        <td>H1, H2, nama venture, lockup korporat, sampul laporan</td>
+                      </tr>
+                      <tr>
+                        <td>Narasi &amp; dokumen</td>
+                        <td>Inter</td>
+                        <td>Isi panjang, laporan, kebijakan, label antarmuka</td>
+                      </tr>
+                      <tr>
+                        <td>Peran, data, metadata</td>
+                        <td>Space Grotesk</td>
+                        <td>Nomor bab, peran produk, timecode, kode, label teknis</td>
+                      </tr>
+                      <tr>
+                        <td>Data keuangan &amp; ilmiah</td>
+                        <td>Inter / Space Grotesk, angka tabular</td>
+                        <td>Tabel, metrik, catatan riset, lembar portofolio</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p class="spirit-note">
+                  Tidak ada keluarga huruf baru tanpa otorisasi pemegang merek.
+                </p>
+
+                <h3 class="spirit-sub">Lima arah ekspresi.</h3>
+                <div class="spirit-prose">
+                  <p>
+                    Karena emblem tidak berubah, eksplorasi kreatif diarahkan pada tata
+                    bahasa aplikasi. Setiap arah diuji dari makna, kegunaan komersial,
+                    relevansi budaya, risiko, dan skalabilitas.
+                  </p>
+                </div>
+                <div class="spirit-table-wrap">
+                  <table class="spirit-table spirit-table--concepts">
+                    <caption class="sr-only">Perbandingan lima arah ekspresi visual</caption>
+                    <thead>
+                      <tr>
+                        <th>Konsep</th>
+                        <th>Makna</th>
+                        <th>Kekuatan</th>
+                        <th>Risiko</th>
+                        <th>Skalabilitas</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {
+                        concepts.map((concept) => (
+                          <tr>
+                            <td>{concept.name}</td>
+                            <td>{concept.meaning}</td>
+                            <td>{concept.strength}</td>
+                            <td>{concept.risk}</td>
+                            <td>{concept.scale}</td>
+                          </tr>
+                        ))
+                      }
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="spirit-statement spirit-statement--compact">
+                  <p class="spirit-statement-label">Arah yang direkomendasikan</p>
+                  <p class="spirit-statement-text">
+                    Kawung Grid sebagai tata bahasa dasar, Timber Frame untuk dokumen
+                    fisik, dan Living Archive untuk publikasi. Relief Cartography dan
+                    Resonance Field menjadi modul sektor sesuai konteks venture.
+                  </p>
+                  <p>
+                    Ketiganya lahir dari geometri yang sudah ada di emblem: kisi
+                    lingkaran, bingkai kayu, dan lapisan relief. Tidak ada lambang baru.
+                    Yang diperluas adalah cara sistem bekerja.
+                  </p>
+                </div>
+
+                <h3 class="spirit-sub">Tata grafis dan elemen pendukung.</h3>
+                <div class="spirit-bounds">
+                  <div>
+                    <p class="spirit-mini">Prinsip</p>
+                    <ul class="spirit-not-list">
+                      <li>Geometri harus membawa makna, bukan sekadar mengisi ruang</li>
+                      <li>Ruang negatif adalah bagian dari pesan</li>
+                      <li>Data dan diagram diperlakukan sebagai ilustrasi ilmiah</li>
+                      <li>Garis kayu, simpul perunggu, dan tanda koordinat dipakai hemat</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <p class="spirit-mini">Yang dihindari</p>
+                    <ul class="spirit-not-list">
+                      <li>Kolase motif yang tidak memiliki fungsi</li>
+                      <li>Motif sakral atau terbatas tanpa pemahaman budaya</li>
+                      <li>Estetika AI, papan sirkuit, atau gradien teknologi generik</li>
+                      <li>Hiasan batik dekoratif tanpa konteks</li>
+                    </ul>
+                  </div>
+                </div>
+              </section>
+
+              <!-- 05 -->
+              <section class="spirit-chapter" id="wajah" aria-labelledby="wajah-title">
+                <header class="spirit-chapter-head">
+                  <p class="spirit-chapter-kicker">
+                    <span class="spirit-chapter-num">Bab 05</span>
+                    Aplikasi
+                  </p>
+                  <h2 id="wajah-title">Dari dokumen dewan sampai papan nama laboratorium.</h2>
+                  <p class="spirit-chapter-lead">
+                    Identitas harus terasa kredibel di ruang rapat, laboratorium,
+                    kampus, pameran teknologi, dan konferensi internasional. Itu diuji
+                    lewat aplikasi, bukan pengakuan.
+                  </p>
+                </header>
+
+                <div class="spirit-apps">
+                  {
+                    applications.map((group) => (
+                      <div class="spirit-app-group">
+                        <h3>{group.title}</h3>
+                        <ul>
+                          {group.items.map((item) => <li>{item}</li>)}
+                        </ul>
+                      </div>
+                    ))
+                  }
+                </div>
+
+                <h3 class="spirit-sub">Konsep situs dan peta halaman.</h3>
+                <div class="spirit-prose">
+                  <p>
+                    Situs Kodaepik bukan halaman SaaS. Ia lebih dekat ke ruang baca
+                    institusional: narasi yang tenang, bukti yang tersusun, dan jalan
+                    jelas menuju riset, venture, serta kemitraan. Dokumen ini dan situs
+                    yang sedang Anda baca adalah fondasi hidupnya.
+                  </p>
+                </div>
+                <div class="spirit-table-wrap">
+                  <table class="spirit-table">
+                    <caption class="sr-only">Peta halaman situs Kodaepik Group</caption>
+                    <thead>
+                      <tr>
+                        <th>Halaman</th>
+                        <th>Alamat</th>
+                        <th>Status</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {
+                        sitemap.map((item) => (
+                          <tr>
+                            <td>{item.page}</td>
+                            <td>
+                              {item.href ? (
+                                <a href={withBase(item.href)}><code>{withBase(item.path)}</code></a>
+                              ) : (
+                                <code>{withBase(item.path)}</code>
+                              )}
+                            </td>
+                            <td>
+                              <span class={`spirit-status${item.href ? ' is-live' : ' is-planned'}`}>
+                                {item.status}
+                              </span>
+                            </td>
+                          </tr>
+                        ))
+                      }
+                    </tbody>
+                  </table>
+                </div>
+                <p class="spirit-note">
+                  Halaman berstatus “Direncanakan” adalah arsitektur informasi yang
+                  dituju, bukan tautan yang sudah tersedia.
+                </p>
+
+                <div class="spirit-bounds spirit-bounds--three">
+                  <div>
+                    <p class="spirit-mini">Presentasi korporat</p>
+                    <p>
+                      Satu ide per slide. Bukti sebelum ornamen. Diagram arsitektur,
+                      peta kasus, dan angka yang dapat ditelusuri. Tanpa stok generik.
+                      Emblem hadir di sampul dan penutup, tidak diulang di setiap slide.
+                    </p>
+                  </div>
+                  <div>
+                    <p class="spirit-mini">Lingkungan fisik</p>
+                    <p>
+                      Kayu, perunggu, batu gelap, dan cahaya hangat. Emblem sebagai
+                      relief atau tanda utama di resepsionis, laboratorium, dan ruang
+                      rapat. Papan nama tenang, tipografi jelas, tanpa dekorasi berlebih.
+                    </p>
+                  </div>
+                  <div>
+                    <p class="spirit-mini">Komunikasi digital</p>
+                    <p>
+                      Aksesibel, cepat, dan dapat dibaca lama. Tanpa autoplay, tanpa
+                      animasi yang mengganggu membaca, tanpa grafik yang mengalahkan
+                      data. Mode gerak dikurangi dihormati.
+                    </p>
+                  </div>
+                </div>
+
+                <h3 class="spirit-sub">Panduan identitas venture.</h3>
+                <div class="spirit-prose">
+                  <p>
+                    Venture tidak harus terlihat identik. Mereka perlu terasa satu
+                    keluarga: mewarisi disiplin tipografi, kualitas ruang kosong,
+                    kejelasan data, dan etika visual Kodaepik. Setiap venture memilih
+                    satu accent dari keluarga palet, lalu membangun karakter sektornya
+                    sendiri. Tidak ada kloning identitas.
+                  </p>
+                  <p>
+                    Setiap peluncuran venture melewati Dewan Merek: penamaan, lockup,
+                    endorsement line, dan contoh aplikasi diperiksa sebelum dipublikasikan.
+                  </p>
+                </div>
+              </section>
+
+              <!-- 06 -->
+              <section class="spirit-chapter" id="komersial" aria-labelledby="komersial-title">
+                <header class="spirit-chapter-head">
+                  <p class="spirit-chapter-kicker">
+                    <span class="spirit-chapter-num">Bab 06</span>
+                    Keberlanjutan
+                  </p>
+                  <h2 id="komersial-title">Falsafah harus mampu membayar sewa.</h2>
+                  <p class="spirit-chapter-lead">
+                    Kodaepik tidak ingin menjadi konsep budaya yang cantik tanpa
+                    substansi. Setiap lapisan identitas harus mendukung kemampuan
+                    menghasilkan pendapatan, IP, talenta, dan kepercayaan institusional.
+                  </p>
+                </header>
+
+                <div class="spirit-table-wrap">
+                  <table class="spirit-table">
+                    <caption class="sr-only">Falsafah operasi Kodaepik Group</caption>
+                    <thead>
+                      <tr>
+                        <th>Lapisan</th>
+                        <th>Konsekuensi</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {
+                        operatingRules.map(([layer, rule]) => (
+                          <tr>
+                            <td>{layer}</td>
+                            <td>{rule}</td>
+                          </tr>
+                        ))
+                      }
+                    </tbody>
+                  </table>
+                </div>
+
+                <h3 class="spirit-sub">Siklus nilai.</h3>
+                <ol class="spirit-steps">
+                  {
+                    valueCycle.map((step) => (
+                      <li>
+                        <span>{step.num}</span>
+                        <h4>{step.title}</h4>
+                        <p>{step.text}</p>
+                      </li>
+                    ))
+                  }
+                </ol>
+
+                <div class="spirit-prose" style="margin-top: 28px">
+                  <p>
+                    Identitas Kodaepik harus berguna bagi perusahaan yang ingin tumbuh:
+                    menarik peneliti dan engineer, membuka kemitraan universitas,
+                    meyakinkan mitra internasional, serta menarik investor institusional.
+                    Karena itu bahasa visual dan bahasa verbal kami tidak boleh terdengar
+                    seperti janji kosong. Setiap klaim harus punya jejak bukti.
+                  </p>
+                </div>
+
+                <h3 class="spirit-sub">Tiga horizon alokasi.</h3>
+                <div class="spirit-table-wrap">
+                  <table class="spirit-table">
+                    <caption class="sr-only">Horizon alokasi modal dan perhatian</caption>
+                    <thead>
+                      <tr>
+                        <th>Horizon</th>
+                        <th>Fokus</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {
+                        horizons.map(([horizon, focus]) => (
+                          <tr>
+                            <td>{horizon}</td>
+                            <td>{focus}</td>
+                          </tr>
+                        ))
+                      }
+                    </tbody>
+                  </table>
+                </div>
+
+                <div class="spirit-bounds">
+                  <div>
+                    <p class="spirit-mini">IP dan kemitraan</p>
+                    <p>
+                      Setiap program riset mendaftarkan pengetahuan yang lahir: metode,
+                      perangkat, data, publikasi, dan hak kekayaan intelektual. Kemitraan
+                      universitas, industri, dan komunitas dibangun dengan perjanjian
+                      manfaat yang jelas. Pengetahuan komunitas tidak diambil tanpa
+                      persetujuan dan atribusi.
+                    </p>
+                  </div>
+                  <div>
+                    <p class="spirit-mini">Talenta dan kepemimpinan</p>
+                    <p>
+                      Kodaepik membutuhkan peneliti yang mengerti pasar, operator yang
+                      menghormati bukti, dan pemimpin venture yang bisa berdiri sendiri.
+                      Fellowship, rotasi lintas fungsi, dan kepemilikan hasil adalah
+                      bagian dari sistem, bukan program tempelan.
+                    </p>
+                  </div>
+                </div>
+
+                <h3 class="spirit-sub">Ukuran keberhasilan.</h3>
+                <div class="spirit-prose">
+                  <p>
+                    Kami mengukur diri dengan bukti penggunaan, IP yang tercatat,
+                    venture yang lulus tahap, pendapatan yang berulang, kemitraan yang
+                    produktif, kepercayaan publik, dan kesehatan tata kelola. Angka
+                    target ditetapkan per periode oleh dewan; arahnya tidak berubah.
+                  </p>
+                </div>
+
+                <blockquote class="spirit-quote">
+                  “Harmoni bukan alasan untuk ragu. Gotong royong bukan alasan untuk
+                  kabur dari akuntabilitas.”
+                </blockquote>
+              </section>
+
+              <!-- 07 -->
+              <section class="spirit-chapter" id="tata" aria-labelledby="tata-title">
+                <header class="spirit-chapter-head">
+                  <p class="spirit-chapter-kicker">
+                    <span class="spirit-chapter-num">Bab 07</span>
+                    Tata kelola
+                  </p>
+                  <h2 id="tata-title">Dibangun untuk bertahan lintas generasi.</h2>
+                  <p class="spirit-chapter-lead">
+                    Merek yang kuat bukan yang paling ramai, melainkan yang paling
+                    konsisten menjaga janji saat organisasi tumbuh, berganti pemimpin,
+                    dan masuk ke sektor baru.
+                  </p>
+                </header>
+
+                <h3 class="spirit-sub">Struktur pedoman merek.</h3>
+                <div class="spirit-prose">
+                  <p>
+                    Pedoman Kodaepik terdiri dari lapisan yang saling mengunci: falsafah
+                    dan strategi, arsitektur merek, fondasi visual, aplikasi kanal, lalu
+                    tata kelola. Dokumen ini adalah lapisan falsafah dan strategi yang
+                    hidup. Spesifikasi token dan komponen teknis berada di design system
+                    internal; keduanya harus diperbarui bersama.
+                  </p>
+                </div>
+
+                <div class="spirit-bounds spirit-bounds--three">
+                  <div>
+                    <p class="spirit-mini">Aset wajib</p>
+                    <ul class="spirit-not-list">
+                      <li>Master emblem resmi dan aturan ruang kosong</li>
+                      <li>Ukuran minimum dan latar yang diizinkan</li>
+                      <li>Template lockup korporat dan endorsement</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <p class="spirit-mini">Larangan tetap</p>
+                    <ul class="spirit-not-list">
+                      <li>Redraw, distorsi, recolor, atau efek pada emblem</li>
+                      <li>Emblem dipakai sebagai pola hiasan acak</li>
+                      <li>Font atau palet inti baru tanpa otorisasi</li>
+                    </ul>
+                  </div>
+                  <div>
+                    <p class="spirit-mini">Spesifikasi digital</p>
+                    <ul class="spirit-not-list">
+                      <li>Token warna dan huruf di <code>tokens.css</code></li>
+                      <li>Radius: kontrol 10px, panel 18px, app 20px</li>
+                      <li>Fokus: 2px dashed Timber, offset 3px</li>
+                      <li>Gerak: 0,2s kontrol, 0,25s kartu; hormati reduced-motion</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <h3 class="spirit-sub">Peta jalan implementasi.</h3>
+                <div class="spirit-phases">
+                  {
+                    roadmap.map((phase) => (
+                      <div class="spirit-phase">
+                        <h4>{phase.phase}</h4>
+                        <p>{phase.text}</p>
+                      </div>
+                    ))
+                  }
+                </div>
+                <p class="spirit-note">
+                  Urutan fase menunjukkan ketergantungan, bukan tenggat waktu. Setiap
+                  fase dievaluasi sebelum fase berikutnya diperluas.
+                </p>
+
+                <h3 class="spirit-sub">Dewan dan keputusan.</h3>
+                <div class="spirit-table-wrap">
+                  <table class="spirit-table">
+                    <caption class="sr-only">Struktur tata kelola yang dituju</caption>
+                    <thead>
+                      <tr>
+                        <th>Badan</th>
+                        <th>Wewenang</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {
+                        governance.map(([body, authority]) => (
+                          <tr>
+                            <td>{body}</td>
+                            <td>{authority}</td>
+                          </tr>
+                        ))
+                      }
+                    </tbody>
+                  </table>
+                </div>
+                <p class="spirit-note">
+                  Struktur ini adalah rancangan tata kelola yang dituju. Detail hukum,
+                  komposisi, dan pembentukannya ditetapkan saat entitas terkait
+                  dibentuk.
+                </p>
+
+                <h3 class="spirit-sub">Konstanta dan variabel.</h3>
+                <div class="spirit-two-col spirit-shared">
+                  <div class="spirit-purpose-col">
+                    <p class="spirit-mini">Yang tidak berubah</p>
+                    <ul class="spirit-not-list">
+                      {constants.map((item) => <li>{item}</li>)}
+                    </ul>
+                  </div>
+                  <div class="spirit-purpose-col">
+                    <p class="spirit-mini">Yang boleh berkembang</p>
+                    <ul class="spirit-not-list">
+                      {variables.map((item) => <li>{item}</li>)}
+                    </ul>
+                  </div>
+                </div>
+                <div class="spirit-prose" style="margin-top: 24px">
+                  <p>
+                    Evaluasi merek dilakukan berkala bersama Dewan Merek: memeriksa
+                    konsistensi, relevansi budaya, kualitas aplikasi, dan kebutuhan
+                    venture baru. Perubahan besar pada fondasi visual hanya terjadi atas
+                    keputusan eksplisit pemegang merek. Tren tidak cukup menjadi alasan.
+                  </p>
+                </div>
+
+                <div class="spirit-conviction" aria-label="Konviksi penutup Kodaepik Group">
+                  <p>Pengetahuan menciptakan pemahaman.</p>
+                  <p>Riset menciptakan kemungkinan.</p>
+                  <p>Teknologi menciptakan kemampuan.</p>
+                  <p>Usaha mengubah kemampuan menjadi nilai yang bertahan.</p>
+                  <p class="spirit-conviction-last">
+                    Harmoni menghubungkan semuanya menjadi sesuatu yang lebih besar
+                    daripada jumlah bagian-bagiannya.
+                  </p>
+                  <p class="spirit-conviction-sign">
+                    Kodaepik Group · Advancing Human Civilization Through Research &amp;
+                    Technology.
+                  </p>
+                </div>
+
+                <div class="spirit-end-actions">
+                  <a class="button button--primary" href={withBase("/")}>
+                    Kembali ke Kodaepik Group
+                    <svg
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="M2.5 8h11M9.5 4l4 4-4 4" />
+                    </svg>
+                  </a>
+                  <a class="text-link" href={withBase("about/")}>Baca ringkasan Tentang</a>
+                  <a class="text-link" href="#top">Kembali ke atas</a>
+                </div>
+              </section>
+            </div>
+          </div>
+        </article>
+      </main>
+
+      <footer class="spirit-footer">
+        <p>&copy; {year} Kodaepik Group · Spirit of Kodaepik</p>
+        <p class="spirit-footer-links">
+          <a href={withBase("/")}>Beranda</a>
+          <span aria-hidden="true">/</span>
+          <a href={withBase("about/")}>Tentang</a>
+          <span aria-hidden="true">/</span>
+          <a href={withBase("lokanata/")}>Lokanata</a>
+          <span aria-hidden="true">/</span>
+          <a href={withBase("nusatala/")}>Nusatala</a>
+          <span aria-hidden="true">/</span>
+          <span class="spirit-handle">@kodaepik_group</span>
+        </p>
+      </footer>
+    </div>
+  </body>
+</html>
+
+<style is:global>
+  .spirit-body {
+    background: var(--slate);
+  }
+
+  .spirit-shell {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1400px;
+    margin-inline: auto;
+    padding-inline: clamp(16px, 5vw, 64px);
+  }
+
+  .spirit-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 78px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .spirit-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    border-radius: var(--radius-control);
+  }
+
+  .spirit-brand img {
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+    filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.3));
+  }
+
+  .spirit-brand span {
+    color: var(--paper);
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    white-space: nowrap;
+  }
+
+  .spirit-brand em {
+    color: var(--timber);
+    font-style: normal;
+    font-weight: 450;
+  }
+
+  .spirit-topnav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .spirit-topnav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 6px 10px;
+    border-radius: 8px;
+    color: var(--text-muted);
+    font-family: var(--font-accent);
+    font-size: 0.74rem;
+    font-weight: 500;
+    white-space: nowrap;
+    transition:
+      color 0.2s ease,
+      background 0.2s ease;
+  }
+
+  .spirit-topnav a:hover {
+    color: var(--paper);
+    background: rgba(255, 255, 255, 0.04);
+  }
+
+  .spirit-cover {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.7fr);
+    align-items: center;
+    gap: clamp(32px, 5vw, 76px);
+    padding-block: clamp(44px, 6vw, 80px) clamp(34px, 4vw, 54px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .spirit-docmark {
+    margin-bottom: 18px;
+    color: var(--timber);
+    font-family: var(--font-accent);
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .spirit-cover h1 {
+    font-family: var(--font-display);
+    font-size: clamp(3.2rem, 6.4vw, 6rem);
+    font-weight: 650;
+    line-height: 0.92;
+    letter-spacing: -0.055em;
+  }
+
+  .spirit-cover h1 span {
+    display: block;
+    color: var(--timber);
+    font-weight: 480;
+  }
+
+  .spirit-tagline {
+    max-width: 28ch;
+    margin-top: 26px;
+    font-family: var(--font-display);
+    font-size: clamp(1.15rem, 1.8vw, 1.5rem);
+    font-weight: 560;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+  }
+
+  .spirit-tagline-alt {
+    margin-top: 6px;
+    color: var(--timber);
+    font-family: var(--font-accent);
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+  }
+
+  .spirit-cover-lead {
+    max-width: 58ch;
+    margin-top: 20px;
+    color: var(--text-muted);
+    font-size: 1rem;
+    line-height: 1.68;
+  }
+
+  .spirit-meta {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px 20px;
+    max-width: 58ch;
+    margin: 26px 0 0;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+
+  .spirit-meta dt {
+    color: var(--text-soft);
+    font-family: var(--font-accent);
+    font-size: 0.6rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .spirit-meta dd {
+    margin: 4px 0 0;
+    color: var(--paper);
+    font-size: 0.8rem;
+    line-height: 1.45;
+  }
+
+  .spirit-cover-actions {
+    margin-top: 26px;
+  }
+
+  .spirit-emblem {
+    width: min(100%, 420px);
+    margin-inline: auto;
+  }
+
+  .spirit-emblem-stage {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    aspect-ratio: 1;
+  }
+
+  .spirit-emblem-ring {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .spirit-emblem-ring--outer {
+    inset: 0;
+    border: 1px solid rgba(214, 168, 124, 0.2);
+  }
+
+  .spirit-emblem-ring--inner {
+    inset: 4%;
+    border: 1px solid rgba(164, 90, 42, 0.35);
+  }
+
+  .spirit-emblem-disc {
+    display: grid;
+    place-items: center;
+    width: 82%;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border: 1px solid rgba(214, 168, 124, 0.28);
+    border-radius: 50%;
+    background: radial-gradient(
+      circle at 32% 24%,
+      rgba(27, 94, 74, 0.98) 0%,
+      rgba(20, 66, 54, 0.88) 36%,
+      #0b1720 78%,
+      #0a131b 100%
+    );
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+
+  .spirit-emblem-disc img {
+    width: 90%;
+    height: 90%;
+    object-fit: contain;
+    filter: drop-shadow(0 22px 32px rgba(4, 10, 14, 0.5));
+  }
+
+  .spirit-emblem figcaption {
+    margin-top: 12px;
+    color: var(--text-soft);
+    font-family: var(--font-accent);
+    font-size: 0.62rem;
+    letter-spacing: 0.05em;
+    text-align: center;
+  }
+
+  .spirit-layout {
+    display: grid;
+    grid-template-columns: 224px minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(32px, 5vw, 72px);
+  }
+
+  .spirit-rail {
+    position: sticky;
+    top: 20px;
+    padding-top: clamp(40px, 5vw, 64px);
+  }
+
+  .spirit-rail-label {
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--line);
+    color: var(--text-soft);
+    font-family: var(--font-accent);
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .spirit-toc {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .spirit-toc li {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .spirit-toc a {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr);
+    gap: 8px;
+    padding-block: 11px;
+    border-radius: 4px;
+  }
+
+  .spirit-toc-num {
+    padding-top: 2px;
+    color: rgba(214, 168, 124, 0.7);
+    font-family: var(--font-accent);
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+  }
+
+  .spirit-toc-text strong {
+    display: block;
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    font-weight: 560;
+    line-height: 1.35;
+    transition: color 0.2s ease;
+  }
+
+  .spirit-toc-text span {
+    display: block;
+    margin-top: 3px;
+    color: var(--text-soft);
+    font-size: 0.68rem;
+    line-height: 1.45;
+  }
+
+  .spirit-toc a:hover .spirit-toc-text strong {
+    color: var(--paper);
+  }
+
+  .spirit-rail-back {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    margin-top: 10px;
+    color: var(--timber);
+    font-family: var(--font-accent);
+    font-size: 0.66rem;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-color: transparent;
+    transition: text-decoration-color 0.2s ease;
+  }
+
+  .spirit-rail-back:hover {
+    text-decoration-color: var(--timber);
+  }
+
+  .spirit-chapters {
+    min-width: 0;
+  }
+
+  .spirit-chapter {
+    padding-block: clamp(40px, 5vw, 64px);
+    border-top: 1px solid var(--line);
+    scroll-margin-top: 24px;
+  }
+
+  .spirit-chapter:first-child {
+    border-top: 0;
+  }
+
+  .spirit-chapter-head {
+    max-width: 760px;
+    margin-bottom: 26px;
+  }
+
+  .spirit-chapter-kicker {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    color: var(--text-soft);
+    font-family: var(--font-accent);
+    font-size: 0.66rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .spirit-chapter-num {
+    color: var(--timber);
+  }
+
+  .spirit-chapter h2 {
+    max-width: 25ch;
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 3.4vw, 3.1rem);
+    font-weight: 640;
+    line-height: 1.05;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+  }
+
+  .spirit-chapter-lead {
+    max-width: 68ch;
+    margin-top: 14px;
+    color: rgba(244, 239, 230, 0.72);
+    font-size: clamp(1rem, 1.25vw, 1.12rem);
+    line-height: 1.65;
+  }
+
+  .spirit-prose {
+    max-width: 72ch;
+  }
+
+  .spirit-prose p {
+    color: var(--text-muted);
+    font-size: 0.94rem;
+    line-height: 1.72;
+  }
+
+  .spirit-prose p + p {
+    margin-top: 12px;
+  }
+
+  .spirit-prose h4 {
+    margin-top: 6px;
+    color: var(--paper);
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .spirit-sub {
+    margin-top: 36px;
+    margin-bottom: 14px;
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 1.7vw, 1.5rem);
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.028em;
+  }
+
+  .spirit-mini {
+    margin-bottom: 8px;
+    color: var(--timber);
+    font-family: var(--font-accent);
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+  }
+
+  .spirit-dimensions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 32px;
+    margin-top: 22px;
+  }
+
+  .spirit-dimension {
+    padding-block: 14px;
+    border-top: 1px solid var(--line);
+  }
+
+  .spirit-dimension h4 {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .spirit-dimension h4 span {
+    margin-right: 8px;
+    color: var(--timber);
+    font-family: var(--font-accent);
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+  }
+
+  .spirit-dimension p {
+    margin-top: 5px;
+    color: var(--text-muted);
+    font-size: 0.84rem;
+    line-height: 1.62;
+  }
+
+  .spirit-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 32px;
+    margin-top: 4px;
+  }
+
+  .spirit-pair-item {
+    padding-top: 14px;
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .spirit-pair-item h4 {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+  }
+
+  .spirit-pair-role {
+    margin-top: 3px;
+    color: var(--timber);
+    font-family: var(--font-accent);
+    font-size: 0.68rem;
+    letter-spacing: 0.03em;
+  }
+
+  .spirit-pair-item p:not(.spirit-mini):not(.spirit-pair-role):not(.spirit-pair-note) {
+    margin-top: 9px;
+    color: var(--text-muted);
+    font-size: 0.86rem;
+    line-height: 1.62;
+  }
+
+  .spirit-pair-note {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--line);
+    color: var(--paper);
+    font-size: 0.82rem;
+    line-height: 1.58;
+  }
+
+  .spirit-principles {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .spirit-principles li {
+    display: grid;
+    grid-template-columns: 30px minmax(0, 1fr);
+    gap: 10px;
+    padding-block: 12px;
+    border-top: 1px solid var(--line);
+  }
+
+  .spirit-principles li > span {
+    padding-top: 2px;
+    color: rgba(214, 168, 124, 0.7);
+    font-family: var(--font-accent);
+    font-size: 0.64rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+  }
+
+  .spirit-principles p,
+  .spirit-principles h4 {
+    color: var(--paper);
+    font-size: 0.9rem;
+    line-height: 1.55;
+  }
+
+  .spirit-principles h4 {
+    font-family: var(--font-body);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .spirit-principles div p {
+    margin-top: 4px;
+    color: var(--text-muted);
+    font-size: 0.84rem;
+  }
+
+  .spirit-quote {
+    max-width: 30ch;
+    margin: 30px 0;
+    padding-block: 22px;
+    border-block: 1px solid var(--line-strong);
+    color: var(--paper);
+    font-family: var(--font-display);
+    font-size: clamp(1.4rem, 2.3vw, 2rem);
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: -0.03em;
+  }
+
+  .spirit-steps {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px 18px;
+    margin: 18px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .spirit-steps--six {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .spirit-steps li {
+    padding-top: 12px;
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .spirit-steps li > span {
+    color: var(--timber);
+    font-family: var(--font-accent);
+    font-size: 0.64rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+  }
+
+  .spirit-steps h4 {
+    margin-top: 6px;
+    font-family: var(--font-display);
+    font-size: 0.98rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .spirit-steps p {
+    margin-top: 5px;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    line-height: 1.58;
+  }
+
+  .spirit-statement {
+    margin-top: 4px;
+    padding: clamp(22px, 3vw, 32px);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-panel);
+    background: var(--slate-raised);
+  }
+
+  .spirit-statement--compact {
+    margin-top: 20px;
+  }
+
+  .spirit-statement-label {
+    color: var(--timber);
+    font-family: var(--font-accent);
+    font-size: 0.64rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+  }
+
+  .spirit-statement-text {
+    margin-top: 10px;
+    font-family: var(--font-display);
+    font-size: clamp(1.35rem, 2vw, 1.75rem);
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: -0.028em;
+  }
+
+  .spirit-statement p:last-child:not(.spirit-statement-text) {
+    max-width: 66ch;
+    margin-top: 14px;
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    line-height: 1.62;
+  }
+
+  .spirit-two-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(24px, 3.5vw, 44px);
+    margin-top: 28px;
+  }
+
+  .spirit-purpose-col {
+    min-width: 0;
+  }
+
+  .spirit-vision-text {
+    font-family: var(--font-display);
+    font-size: clamp(1.2rem, 1.8vw, 1.5rem);
+    font-weight: 500;
+    line-height: 1.45;
+    letter-spacing: -0.025em;
+    text-wrap: pretty;
+  }
+
+  .spirit-mission-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .spirit-mission-list li {
+    display: grid;
+    grid-template-columns: 26px minmax(0, 1fr);
+    gap: 8px;
+    padding-block: 8px;
+    border-top: 1px solid var(--line);
+  }
+
+  .spirit-mission-list li > span {
+    padding-top: 2px;
+    color: rgba(214, 168, 124, 0.7);
+    font-family: var(--font-accent);
+    font-size: 0.62rem;
+    font-weight: 500;
+  }
+
+  .spirit-mission-list p {
+    color: var(--text-muted);
+    font-size: 0.86rem;
+    line-height: 1.55;
+  }
+
+  .spirit-essence {
+    margin-top: 26px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+
+  .spirit-essence .spirit-purpose-col h3 {
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 1.8vw, 1.55rem);
+    font-weight: 560;
+    line-height: 1.32;
+    letter-spacing: -0.028em;
+  }
+
+  .spirit-essence .spirit-purpose-col > p:last-child {
+    max-width: 56ch;
+    margin-top: 8px;
+    color: var(--text-muted);
+    font-size: 0.88rem;
+    line-height: 1.62;
+  }
+
+  .spirit-values {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 32px;
+  }
+
+  .spirit-value {
+    padding-block: 13px;
+    border-top: 1px solid var(--line);
+  }
+
+  .spirit-value-head {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .spirit-value-head strong {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .spirit-value-head span {
+    color: var(--timber);
+    font-family: var(--font-accent);
+    font-size: 0.64rem;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+  }
+
+  .spirit-value p {
+    margin-top: 5px;
+    color: var(--text-muted);
+    font-size: 0.84rem;
+    line-height: 1.6;
+  }
+
+  .spirit-table-wrap {
+    overflow-x: auto;
+    margin-top: 4px;
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .spirit-table {
+    width: 100%;
+    min-width: 620px;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.84rem;
+  }
+
+  .spirit-table--ventures {
+    min-width: 780px;
+  }
+
+  .spirit-table--concepts {
+    min-width: 900px;
+  }
+
+  .spirit-table--personality {
+    min-width: 480px;
+  }
+
+  .spirit-table th {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--line);
+    color: var(--text-soft);
+    font-family: var(--font-accent);
+    font-size: 0.61rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    vertical-align: bottom;
+  }
+
+  .spirit-table td {
+    padding: 12px;
+    border-bottom: 1px solid var(--line);
+    color: var(--text-muted);
+    line-height: 1.55;
+    vertical-align: top;
+  }
+
+  .spirit-table td:first-child {
+    color: var(--paper);
+    font-weight: 560;
+  }
+
+  .spirit-table td strong {
+    display: block;
+    color: var(--paper);
+    font-weight: 600;
+  }
+
+  .spirit-table a {
+    color: var(--timber);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: transparent;
+  }
+
+  .spirit-table a:hover {
+    text-decoration-color: var(--timber);
+  }
+
+  .spirit-table code,
+  .spirit-note code {
+    color: var(--timber);
+    font-family: var(--font-accent);
+    font-size: 0.78em;
+  }
+
+  .spirit-cell-sub {
+    display: block;
+    margin-top: 2px;
+    color: var(--text-soft);
+    font-family: var(--font-accent);
+    font-size: 0.64rem;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+  }
+
+  .spirit-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 7px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    font-family: var(--font-accent);
+    font-size: 0.62rem;
+    white-space: nowrap;
+  }
+
+  .spirit-status.is-live {
+    border-color: rgba(27, 94, 74, 0.65);
+    color: var(--paper);
+  }
+
+  .spirit-status.is-planned {
+    color: var(--text-soft);
+  }
+
+  .spirit-note {
+    max-width: 72ch;
+    margin-top: 12px;
+    color: var(--text-soft);
+    font-family: var(--font-accent);
+    font-size: 0.68rem;
+    line-height: 1.58;
+    letter-spacing: 0.01em;
+  }
+
+  .spirit-bounds {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 40px;
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+
+  .spirit-bounds--three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .spirit-bounds p:not(.spirit-mini) {
+    color: var(--text-muted);
+    font-size: 0.86rem;
+    line-height: 1.64;
+  }
+
+  .spirit-not-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 2px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .spirit-not-list li {
+    position: relative;
+    padding-left: 14px;
+    color: var(--text-muted);
+    font-size: 0.84rem;
+    line-height: 1.55;
+  }
+
+  .spirit-not-list li::before {
+    content: "";
+    position: absolute;
+    top: 0.62em;
+    left: 0;
+    width: 5px;
+    height: 1px;
+    background: var(--timber);
+  }
+
+  .spirit-manifesto {
+    margin-top: 30px;
+    padding: clamp(24px, 4vw, 46px);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-panel);
+    background: var(--slate-raised);
+  }
+
+  .spirit-manifesto p {
+    max-width: 36ch;
+    font-family: var(--font-display);
+    font-size: clamp(1.2rem, 2vw, 1.6rem);
+    font-weight: 500;
+    line-height: 1.42;
+    letter-spacing: -0.025em;
+    color: rgba(244, 239, 230, 0.86);
+  }
+
+  .spirit-manifesto p + p {
+    margin-top: 16px;
+  }
+
+  .spirit-manifesto .spirit-manifesto-last {
+    color: var(--timber);
+  }
+
+  .spirit-manifesto .spirit-manifesto-sign {
+    max-width: 46ch;
+    margin-top: 26px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    color: var(--text-muted);
+    font-family: var(--font-accent);
+    font-size: 0.72rem;
+    font-weight: 500;
+    line-height: 1.6;
+    letter-spacing: 0.03em;
+  }
+
+  .spirit-arch {
+    margin-top: 6px;
+    padding: clamp(18px, 3vw, 28px);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-panel);
+    background: var(--slate-raised);
+  }
+
+  .arch-parent {
+    display: grid;
+    gap: 4px;
+    max-width: 500px;
+    margin-inline: auto;
+    padding: 16px 20px;
+    border: 1px solid rgba(214, 168, 124, 0.35);
+    border-radius: 12px;
+    background: var(--slate-deep);
+    text-align: center;
+  }
+
+  .arch-parent strong {
+    font-family: var(--font-display);
+    font-size: 1.02rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+  }
+
+  .arch-parent span {
+    color: var(--text-muted);
+    font-size: 0.76rem;
+    line-height: 1.5;
+  }
+
+  .arch-stem {
+    width: 1px;
+    height: 16px;
+    margin-inline: auto;
+    background: var(--line-strong);
+  }
+
+  .arch-branch {
+    position: relative;
+    height: 18px;
+    margin-inline: 25%;
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .arch-branch::before,
+  .arch-branch::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    width: 1px;
+    height: 18px;
+    background: var(--line-strong);
+  }
+
+  .arch-branch::before {
+    left: 0;
+  }
+
+  .arch-branch::after {
+    right: 0;
+  }
+
+  .arch-functions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .arch-function {
+    padding: 16px 18px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--slate-deep);
+  }
+
+  .arch-tag {
+    color: var(--timber);
+    font-family: var(--font-accent);
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+  }
+
+  .arch-function h3 {
+    margin-top: 5px;
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+
+  .arch-function p {
+    margin-top: 6px;
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    line-height: 1.56;
+  }
+
+  .arch-function .arch-arm {
+    color: var(--text-soft);
+    font-family: var(--font-accent);
+    font-size: 0.66rem;
+  }
+
+  .arch-arm strong {
+    color: var(--paper);
+    font-weight: 500;
+  }
+
+  .arch-caption {
+    margin-top: 14px;
+    color: var(--text-soft);
+    font-family: var(--font-accent);
+    font-size: 0.64rem;
+    line-height: 1.5;
+    text-align: center;
+  }
+
+  .spirit-shared {
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+
+  .spirit-expansion {
+    margin-top: 28px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+  }
+
+  .spirit-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 2px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .spirit-tags li {
+    padding: 6px 10px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    color: var(--text-muted);
+    font-family: var(--font-accent);
+    font-size: 0.68rem;
+    line-height: 1.4;
+  }
+
+  .spirit-palette {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 18px;
+  }
+
+  .spirit-swatch {
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--slate-deep);
+  }
+
+  .spirit-swatch-color {
+    display: flex;
+    align-items: flex-end;
+    min-height: 76px;
+    padding: 8px 10px;
+    font-family: var(--font-accent);
+    font-size: 0.68rem;
+    font-weight: 500;
+  }
+
+  .spirit-swatch-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 9px 10px 11px;
+  }
+
+  .spirit-swatch-info strong {
+    font-family: var(--font-display);
+    font-size: 0.84rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .spirit-swatch-info code {
+    color: var(--timber);
+    font-family: var(--font-accent);
+    font-size: 0.66rem;
+  }
+
+  .spirit-swatch-info span {
+    color: var(--text-soft);
+    font-size: 0.68rem;
+    line-height: 1.4;
+  }
+
+  .spirit-apps {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 36px;
+    margin-top: 2px;
+  }
+
+  .spirit-app-group {
+    padding-top: 14px;
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .spirit-app-group h3 {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+  }
+
+  .spirit-app-group ul {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 10px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .spirit-app-group li {
+    position: relative;
+    padding-left: 14px;
+    color: var(--text-muted);
+    font-size: 0.84rem;
+    line-height: 1.55;
+  }
+
+  .spirit-app-group li::before {
+    content: "";
+    position: absolute;
+    top: 0.62em;
+    left: 0;
+    width: 5px;
+    height: 1px;
+    background: var(--timber);
+  }
+
+  .spirit-phases {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px 20px;
+    margin-top: 6px;
+  }
+
+  .spirit-phase {
+    padding-top: 12px;
+    border-top: 1px solid var(--line-strong);
+  }
+
+  .spirit-phase h4 {
+    font-family: var(--font-display);
+    font-size: 0.98rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .spirit-phase p {
+    margin-top: 6px;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    line-height: 1.58;
+  }
+
+  .spirit-conviction {
+    margin-top: 34px;
+    padding: clamp(24px, 4vw, 44px);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-panel);
+    background: var(--slate-raised);
+  }
+
+  .spirit-conviction p {
+    max-width: 38ch;
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 2.1vw, 1.7rem);
+    font-weight: 500;
+    line-height: 1.42;
+    letter-spacing: -0.028em;
+  }
+
+  .spirit-conviction p + p {
+    margin-top: 10px;
+  }
+
+  .spirit-conviction .spirit-conviction-last {
+    color: var(--timber);
+  }
+
+  .spirit-conviction .spirit-conviction-sign {
+    max-width: 48ch;
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    color: var(--text-muted);
+    font-family: var(--font-accent);
+    font-size: 0.7rem;
+    font-weight: 500;
+    line-height: 1.6;
+    letter-spacing: 0.03em;
+  }
+
+  .spirit-end-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 24px;
+    margin-top: 24px;
+  }
+
+  .spirit-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 24px;
+    padding-block: 20px;
+    border-top: 1px solid var(--line);
+    color: var(--text-soft);
+    font-size: 0.72rem;
+  }
+
+  .spirit-footer-links {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .spirit-footer-links a {
+    color: var(--timber);
+    border-radius: 4px;
+  }
+
+  .spirit-footer-links a:hover {
+    color: var(--paper);
+  }
+
+  .spirit-footer-links > span[aria-hidden="true"] {
+    color: rgba(214, 168, 124, 0.3);
+  }
+
+  .spirit-handle {
+    color: var(--timber);
+    font-family: var(--font-accent);
+    letter-spacing: 0.03em;
+  }
+
+  @media (max-width: 1100px) {
+    .spirit-layout {
+      grid-template-columns: 200px minmax(0, 1fr);
+      gap: 32px;
+    }
+  }
+
+  @media (max-width: 960px) {
+    .spirit-layout {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+
+    .spirit-rail {
+      position: static;
+      padding-top: 26px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .spirit-rail-label {
+      border-bottom: 0;
+      padding-bottom: 4px;
+    }
+
+    .spirit-toc {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 18px;
+      border-top: 1px solid var(--line);
+    }
+
+    .spirit-toc a {
+      padding-block: 9px;
+    }
+
+    .spirit-toc-text span {
+      display: none;
+    }
+
+    .spirit-rail-back {
+      display: none;
+    }
+
+    .spirit-chapter:first-child {
+      border-top: 0;
+    }
+  }
+
+  @media (max-width: 860px) {
+    .spirit-cover {
+      grid-template-columns: 1fr;
+      gap: 34px;
+      padding-block: 36px 30px;
+    }
+
+    .spirit-emblem {
+      width: min(100%, 320px);
+      order: -1;
+    }
+
+    .spirit-steps,
+    .spirit-steps--six {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .spirit-bounds--three,
+    .spirit-places--three {
+      grid-template-columns: 1fr;
+    }
+
+    .spirit-phases {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .spirit-apps {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .spirit-top {
+      min-height: 66px;
+    }
+
+    .spirit-brand img {
+      width: 32px;
+      height: 32px;
+    }
+
+    .spirit-cover h1 {
+      font-size: clamp(2.8rem, 13vw, 4rem);
+    }
+
+    .spirit-meta {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .spirit-meta div:first-child {
+      grid-column: 1 / -1;
+    }
+
+    .spirit-dimensions,
+    .spirit-pair,
+    .spirit-two-col,
+    .spirit-values,
+    .spirit-bounds,
+    .spirit-apps {
+      grid-template-columns: 1fr;
+      gap: 0 0;
+    }
+
+    .spirit-pair {
+      gap: 18px;
+    }
+
+    .spirit-pair-item {
+      padding-top: 14px;
+    }
+
+    .spirit-palette {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .spirit-steps,
+    .spirit-steps--six {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .spirit-bounds {
+      gap: 18px;
+    }
+
+    .arch-functions {
+      grid-template-columns: 1fr;
+    }
+
+    .arch-branch {
+      display: none;
+    }
+
+    .arch-stem {
+      height: 14px;
+    }
+
+    .arch-functions {
+      margin-top: 14px;
+      gap: 12px;
+    }
+
+    .spirit-manifesto p {
+      max-width: 100%;
+    }
+
+    .spirit-conviction p {
+      max-width: 100%;
+    }
+  }
+
+  @media (max-width: 560px) {
+    .spirit-brand span {
+      font-size: 0.9rem;
+    }
+
+    .spirit-topnav a {
+      padding: 6px 8px;
+      font-size: 0.7rem;
+    }
+
+    .spirit-cover-lead {
+      font-size: 0.95rem;
+    }
+
+    .spirit-chapter h2 {
+      font-size: clamp(1.8rem, 9vw, 2.3rem);
+    }
+
+    .spirit-chapter-lead {
+      font-size: 0.95rem;
+    }
+
+    .spirit-steps,
+    .spirit-steps--six,
+    .spirit-phases {
+      grid-template-columns: 1fr;
+    }
+
+    .spirit-toc {
+      column-gap: 12px;
+    }
+
+    .spirit-toc a {
+      grid-template-columns: 20px minmax(0, 1fr);
+      gap: 5px;
+    }
+
+    .spirit-meta {
+      grid-template-columns: 1fr;
+    }
+
+    .spirit-meta div:first-child {
+      grid-column: auto;
+    }
+
+    .spirit-palette {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .spirit-swatch-color {
+      min-height: 60px;
+    }
+
+    .spirit-arch {
+      padding: 14px;
+    }
+
+    .spirit-quote {
+      max-width: 100%;
+    }
+
+    .spirit-footer {
+      font-size: 0.68rem;
+    }
+  }
+</style>
