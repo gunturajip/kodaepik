@@ -5,7 +5,7 @@ import { withBase } from "../lib/paths";
 const capabilities = [
   {
     title: "Petakan lahan tiga dimensi",
-    text: "Tempatkan gudang, pos jaga, pohon, dan blok tanam di atas peta nyata dengan dimensi serta elevasi yang bisa diatur.",
+    text: "Tempatkan gudang, pos jaga, pohon, dan blok tanam di atas peta serta data terrain dan DEM dengan dimensi yang bisa diatur.",
   },
   {
     title: "Hubungkan utilitas",
@@ -18,13 +18,15 @@ const capabilities = [
 ];
 
 const stats = [
-  { label: "Luas zona", value: "13,176 ha" },
-  { label: "Objek 3D", value: "14" },
-  { label: "Utilitas", value: "857,5 m" },
-  { label: "Zona", value: "3" },
+  { label: "Skotlandia · Mapterhorn 30 m", value: "2,877 ha" },
+  { label: "Puncak · DEMNAS 8 m", value: "2,167 ha" },
 ];
 
 const components = [
+  "Terrain",
+  "Hillshade",
+  "Hipsometri",
+  "Kontur",
   "Area Lahan",
   "Blok Tanam",
   "Saluran Air",
@@ -36,7 +38,7 @@ const components = [
 
 const title = "Lokanata · 3D spatial planner | Kodaepik Group";
 const description =
-  "Lokanata adalah 3D spatial planner untuk memetakan lahan, menempatkan bangunan dan tanaman, menarik jaringan air serta listrik, dan menghitung luas zona di atas peta nyata.";
+  "Lokanata adalah 3D spatial planner untuk memetakan lahan di atas data terrain dan DEM, menempatkan bangunan, tanaman, serta jaringan utilitas, dan menghitung luas zona dalam kanvas tiga dimensi.";
 ---
 
 <ProductLayout title={title} description={description} product="lokanata">
@@ -49,8 +51,8 @@ const description =
         <p class="product-lead">
           Lokanata adalah <strong>3D spatial planner</strong> untuk memetakan lahan,
           menempatkan bangunan dan tanaman, menarik jaringan air serta listrik, dan
-          menghitung luas zona di atas peta nyata. Semua keputusan tata wilayah
-          terlihat jelas dalam satu kanvas tiga dimensi.
+          menghitung luas zona di atas peta dan data terrain. Semua keputusan tata
+          wilayah terlihat jelas dalam satu kanvas tiga dimensi.
         </p>
         <div class="hero-actions">
           <a class="button button--primary" href="#demo">
@@ -115,14 +117,15 @@ const description =
       <div class="demo-heading">
         <div>
           <h2 id="lokanata-demo-title">
-            Simulasi tata wilayah Bogang, Ngunut, Parang, Magetan.
+            Simulasi tata wilayah Skotlandia dan Puncak.
           </h2>
           <p>
-            Tangkapan layar ini diambil dari aplikasi Lokanata yang berjalan.
-            Sebagian wilayah di sekitar Bogang, Ngunut, Parang, Magetan disusun
-            memakai komponen yang tersedia di Lokanata: zonasi, blok tanam, jaringan
-            air dan listrik, bangunan, serta pohon pelindung. Peta dasar berasal dari
-            OpenFreeMap dan OpenStreetMap.
+            Tangkapan layar ini diambil dari aplikasi Lokanata yang berjalan. Dua
+            studi kasus menempatkan bangunan, blok tanam, saluran air, jalur listrik,
+            dan pohon di atas data terrain nyata: kawasan Skotlandia dengan DEM global
+            30 m, dan kawasan Puncak dengan DEMNAS 8 m. Layer terrain, hillshade,
+            hipsometri, dan kontur membantu membaca bentuk lahan sebelum komponen
+            ditempatkan.
           </p>
         </div>
       </div>
@@ -151,27 +154,29 @@ const description =
           <figure class="preview-card">
             <a
               class="preview-media"
-              href={withBase("previews/lokanata-bogang-water.png")}
+              href={withBase("previews/lokanata-kodaepik-scotland.png")}
               target="_blank"
               rel="noopener"
-              aria-label="Buka tangkapan layar penuh saluran irigasi Lokanata"
+              aria-label="Buka tangkapan layar penuh simulasi terrain Skotlandia di Lokanata"
             >
               <img
-                src={withBase("previews/lokanata-bogang-water.png")}
+                src={withBase("previews/lokanata-kodaepik-scotland.png")}
                 width="1440"
                 height="900"
                 loading="lazy"
                 decoding="async"
-                alt="Aplikasi Lokanata menampilkan simulasi tata wilayah Bogang, Ngunut, Parang, Magetan dengan saluran irigasi utama terpilih, blok tanam, gudang, pohon, jalur listrik, dan panel koordinat di kanan."
+                alt="Aplikasi Lokanata menampilkan simulasi tata wilayah Skotlandia di atas data Mapterhorn Global 30 meter, dengan layer terrain, hillshade, hipsometri, dan kontur aktif serta area lahan, blok tanam, bangunan, saluran air, jalur listrik, dan pohon."
               />
             </a>
             <figcaption>
               <span class="preview-index">01</span>
               <div class="preview-caption">
-                <strong>Saluran irigasi utama</strong>
+                <strong>Skotlandia · terrain global 30 m</strong>
                 <p>
-                  468 m, 10 titik koordinat, dan panel properti untuk ketebalan garis,
-                  elevasi, serta diameter pipa. Saluran bercabang ke blok palawija.
+                  Simulasi kawasan di Glencoe dengan 13 objek 3D, 2 zona, dan 358,4 m
+                  utilitas di atas data Mapterhorn Global 30 m. Layer terrain,
+                  hillshade, hipsometri, dan kontur membantu membaca bentuk lahan
+                  sebelum komponen ditempatkan.
                 </p>
               </div>
             </figcaption>
@@ -180,27 +185,29 @@ const description =
           <figure class="preview-card">
             <a
               class="preview-media"
-              href={withBase("previews/lokanata-bogang-building.png")}
+              href={withBase("previews/lokanata-kodaepik-puncak-demnas.png")}
               target="_blank"
               rel="noopener"
-              aria-label="Buka tangkapan layar penuh gudang hasil panen Lokanata"
+              aria-label="Buka tangkapan layar penuh simulasi terrain Puncak di Lokanata"
             >
               <img
-                src={withBase("previews/lokanata-bogang-building.png")}
+                src={withBase("previews/lokanata-kodaepik-puncak-demnas.png")}
                 width="1440"
                 height="900"
                 loading="lazy"
                 decoding="async"
-                alt="Aplikasi Lokanata menampilkan gudang hasil panen yang tersorot di atas simulasi tata wilayah Bogang, dengan panel dimensi 32 kali 12 kali 20 meter, koordinat WGS84, rotasi, dan elevasi."
+                alt="Aplikasi Lokanata menampilkan simulasi tata wilayah Puncak di atas data DEMNAS 8 meter dengan datum EGM2008 dan batas parcel, lengkap dengan bangunan, blok tanam, saluran air, jalur listrik, dan pohon."
               />
             </a>
             <figcaption>
               <span class="preview-index">02</span>
               <div class="preview-caption">
-                <strong>Gudang hasil panen</strong>
+                <strong>Puncak · DEMNAS 8 m</strong>
                 <p>
-                  32 × 12 × 20 m, rotasi 12°, dan elevasi 0 m. Panel kanan menampilkan
-                  koordinat WGS84, dimensi, slider rotasi, dan catatan objek.
+                  Simulasi kawasan Puncak dengan 13 objek 3D, 2 zona, dan 312,4 m
+                  utilitas di atas DEMNAS 8 m, datum EGM2008, serta batas parcel.
+                  Kontur dan hillshade memperlihatkan relief sebelum saluran air dan
+                  jalur listrik ditarik.
                 </p>
               </div>
             </figcaption>
@@ -208,7 +215,9 @@ const description =
         </div>
 
         <p class="preview-note">
-          Simulasi memakai data contoh. Peta dasar: OpenFreeMap, OpenMapTiles, dan
+          Simulasi memakai data contoh untuk kelayakan dan komunikasi visual, bukan
+          gambar DED/IMB atau rekomendasi geoteknik. Sumber data terrain: Mapterhorn
+          Global 30 m dan DEMNAS © BIG. Peta dasar: OpenFreeMap, OpenMapTiles, dan
           OpenStreetMap contributors. Klik gambar untuk membuka tangkapan penuh.
         </p>
       </div>
