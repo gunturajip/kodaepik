@@ -1,6 +1,7 @@
 ---
 import ProductLayout from "../layouts/ProductLayout.astro";
 import { withBase } from "../lib/paths";
+import { missions, modelPillars, modelStatement, vision } from "../lib/business-model";
 
 const methods = [
   {
@@ -23,14 +24,6 @@ const methods = [
     title: "Kelembagakan",
     text: "Jadikan IP, produk, layanan, atau venture.",
   },
-];
-
-const missions = [
-  "Menumbuhkan riset dari pertanyaan terbuka dan kebutuhan nyata masyarakat serta pasar.",
-  "Mengubah pengetahuan menjadi IP, teknologi, produk, dan layanan yang teruji.",
-  "Membangun perusahaan yang sehat secara ekonomi, beretika, dan berdaya saing.",
-  "Mengembangkan talenta dan kemitraan lintas disiplin, budaya, dan negara.",
-  "Mengelola holding dengan tata kelola, merek, dan tanggung jawab jangka panjang.",
 ];
 
 const values = [
@@ -157,11 +150,7 @@ const description =
         <div class="about-purpose-left">
           <div class="about-vision">
             <p class="about-label">Visi</p>
-            <p class="about-vision-text">
-              Menjadi institusi asal Indonesia yang diperhitungkan dunia karena
-              mengubah pengetahuan, riset, dan potensi manusia menjadi kemampuan
-              serta perusahaan yang memajukan peradaban.
-            </p>
+            <p class="about-vision-text">{vision}</p>
           </div>
 
           <div class="about-values">
@@ -196,6 +185,27 @@ const description =
             }
           </ol>
         </div>
+      </div>
+
+      <div class="about-model capability-panel">
+        <p class="capability-kicker">Model bisnis</p>
+        <h3 class="capability-title">
+          Dari kasus terbuka menjadi nilai yang berputar di tempat.
+        </h3>
+        <p class="about-model-lead">{modelStatement}</p>
+        <ol class="capability-list">
+          {
+            modelPillars.map((pillar) => (
+              <li class="capability-item">
+                <span class="capability-num">{pillar.num}</span>
+                <div>
+                  <h3>{pillar.title}</h3>
+                  <p>{pillar.text}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
       </div>
     </section>
 
@@ -304,6 +314,24 @@ const description =
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
     align-items: start;
     gap: clamp(24px, 4vw, 56px);
+  }
+
+  .about-page .about-model {
+    margin-top: clamp(24px, 3vw, 34px);
+  }
+
+  .about-page .about-model-lead {
+    max-width: 72ch;
+    margin-top: 10px;
+    color: var(--l-ink-muted);
+    font-size: 0.9rem;
+    line-height: 1.65;
+  }
+
+  .about-page .about-model .capability-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 32px;
   }
 
   .about-page .about-purpose-left {
@@ -449,6 +477,10 @@ const description =
   @media (max-width: 700px) {
     .about-page .about-section-head {
       margin-bottom: 20px;
+    }
+
+    .about-page .about-model .capability-list {
+      grid-template-columns: 1fr;
     }
 
     .about-page .sector-row {

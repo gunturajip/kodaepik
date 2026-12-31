@@ -4,6 +4,7 @@ import "@fontsource-variable/plus-jakarta-sans";
 import "@fontsource-variable/space-grotesk";
 import "../styles/tokens.css";
 import { withBase } from "../lib/paths";
+import { modelStatement, vision } from "../lib/business-model";
 
 const year = new Date().getFullYear();
 const title = "Kodaepik Group | Perusahaan Induk Lokanata & Nusatala";
@@ -344,6 +345,17 @@ const sectors: Array<{
             </p>
           </div>
 
+          <div class="direction-band">
+            <div class="direction-col">
+              <p class="panel-label">Visi</p>
+              <p class="direction-vision">{vision}</p>
+            </div>
+            <div class="direction-col direction-col--model">
+              <p class="panel-label">Model bisnis</p>
+              <p class="direction-model">{modelStatement}</p>
+            </div>
+          </div>
+
           <div class="loop-board">
             <ol class="loop-steps">
               {
@@ -381,20 +393,36 @@ const sectors: Array<{
               menjadi mitra, penyedia, atau penjual kembali; bukan sekadar pembeli
               di ujung rantai.
             </p>
-            <a class="landing-link" href="#riset">
-              Lihat pola risetnya
-              <svg
-                viewBox="0 0 16 16"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M8 3v10M4 9l4 4 4-4" />
-              </svg>
-            </a>
+            <div class="model-links">
+              <a class="landing-link" href={withBase("about/")}>
+                Visi dan misi lengkap
+                <svg
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M2.5 8h11M9.5 4l4 4-4 4" />
+                </svg>
+              </a>
+              <a class="landing-link" href="#riset">
+                Lihat pola risetnya
+                <svg
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M8 3v10M4 9l4 4 4-4" />
+                </svg>
+              </a>
+            </div>
           </div>
         </section>
 
@@ -1597,6 +1625,48 @@ const sectors: Array<{
     letter-spacing: 0.05em;
   }
 
+  .direction-band {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: clamp(24px, 4vw, 56px);
+    margin-bottom: clamp(24px, 3vw, 32px);
+  }
+
+  .direction-col {
+    min-width: 0;
+    padding-top: 12px;
+    border-top: 1px solid var(--l-line-strong);
+  }
+
+  .direction-col--model {
+    border-top-color: var(--l-accent);
+  }
+
+  .direction-vision {
+    margin-top: 10px;
+    color: var(--l-ink);
+    font-family: var(--font-display);
+    font-size: clamp(1.08rem, 1.45vw, 1.28rem);
+    font-weight: 520;
+    line-height: 1.45;
+    letter-spacing: -0.022em;
+    text-wrap: pretty;
+  }
+
+  .direction-model {
+    margin-top: 10px;
+    color: var(--l-ink-muted);
+    font-size: 0.92rem;
+    line-height: 1.66;
+  }
+
+  .model-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 22px;
+  }
+
   .landing-link {
     display: inline-flex;
     align-items: center;
@@ -2330,6 +2400,11 @@ const sectors: Array<{
   }
 
   @media (max-width: 900px) {
+    .direction-band {
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
     .loop-steps {
       grid-template-columns: 1fr;
       gap: 0;
